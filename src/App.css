@@ -1,3 +1,16 @@
+/* Dark theme colors (index.css kuch bhi ho, ye yahan se lagu honge) */
+:root {
+  --bg: #0f172a;
+  --bg-alt: #0b1222;
+  --card: #1e293b;
+  --card-border: #2b3a55;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --accent-2: #6366f1;
+  --radius: 14px;
+}
+
 /* ---------- Layout ---------- */
 .container {
   width: min(1140px, 100% - 40px);
@@ -155,8 +168,9 @@
 /* ---------- Hero ---------- */
 .hero {
   padding: 90px 0 100px;
-  background: radial-gradient(900px 420px at 80% 0%, rgba(99, 102, 241, 0.22), transparent 60%),
-    radial-gradient(700px 400px at 0% 100%, rgba(59, 130, 246, 0.16), transparent 60%);
+  /* subtle glow: pehle se halka aur balanced */
+  background: radial-gradient(900px 420px at 80% 0%, rgba(99, 102, 241, 0.1), transparent 60%),
+    radial-gradient(700px 400px at 0% 100%, rgba(59, 130, 246, 0.07), transparent 60%);
 }
 .hero-inner {
   display: grid;
@@ -176,7 +190,7 @@
   margin-bottom: 18px;
 }
 .hero p {
-  color: var(--muted);
+  color: #cbd5e1; /* light grey: mobile par asaani se parha jaye */
   font-size: 1.05rem;
   max-width: 600px;
   margin-bottom: 30px;
@@ -192,21 +206,49 @@
   align-items: center;
   gap: 22px;
 }
+.photo-wrap {
+  position: relative;
+  perspective: 900px;
+  animation: floaty 5s ease-in-out infinite;
+}
 .photo-frame {
+  position: relative;
   width: min(300px, 70vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  padding: 5px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 20px 50px rgba(59, 130, 246, 0.3);
+  padding: 6px;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+/* ghoomti hui gradient ring */
+.photo-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--accent), var(--accent-2), #93c5fd, var(--accent));
+  animation: spin 6s linear infinite;
+}
+/* halki dhadakti glow */
+.photo-frame::after {
+  content: '';
+  position: absolute;
+  inset: -18px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 68%);
+  animation: glow 3s ease-in-out infinite;
 }
 .photo-frame img,
 .photo-fallback {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
   background: var(--card);
+  border: 4px solid var(--bg);
 }
 .photo-fallback {
   display: grid;
@@ -228,6 +270,90 @@
   font-weight: 600;
   background: rgba(59, 130, 246, 0.14);
   border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* ---------- Hero animations ---------- */
+.reveal {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.reveal-photo {
+  animation: popIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.badge {
+  animation: fadeUp 0.7s ease both;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.15s);
+}
+.btn-pulse {
+  animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both, pulseRing 2.4s ease-out 1.6s infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes pulseRing {
+  0% {
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35), 0 0 0 0 rgba(59, 130, 246, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.35), 0 0 0 16px rgba(59, 130, 246, 0);
+  }
+}
+
+/* Jin users ne device mein animations band ki hon */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-photo,
+  .badge,
+  .btn-pulse,
+  .photo-wrap,
+  .photo-frame::before,
+  .photo-frame::after {
+    animation: none !important;
+  }
 }
 
 /* ---------- How I help ---------- */
@@ -410,6 +536,7 @@
   align-items: center;
   padding: 20px 22px;
 }
+.info-card h3,
 .info-card h4 {
   font-size: 1rem;
   margin-bottom: 2px;

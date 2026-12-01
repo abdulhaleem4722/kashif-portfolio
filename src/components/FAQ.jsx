@@ -6,6 +6,21 @@ export default function FAQ() {
 
   return (
     <section id="faq" className="section section-alt">
+      {/* FAQ rich results ke liye structured data (data.js se khud banta hai) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }),
+        }}
+      />
       <div className="container narrow">
         <h2 className="section-title">Frequently Asked Questions – SEO Services</h2>
         <div className="faq-list">

@@ -36,7 +36,7 @@ export default function Contact() {
               <div key={i.title} className="card info-card">
                 <span className="icon">{i.icon}</span>
                 <div>
-                  <h4>{i.title}</h4>
+                  <h3>{i.title}</h3>
                   {i.href ? <a href={i.href}>{i.value}</a> : <p>{i.value}</p>}
                 </div>
               </div>

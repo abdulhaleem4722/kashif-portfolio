@@ -20,7 +20,7 @@ export default function Navbar() {
           <span />
           <span />
         </button>
-        <nav className={`nav-links ${open ? 'open' : ''}`}>
+        <nav aria-label="Main navigation" className={`nav-links ${open ? 'open' : ''}`}>
           {navLinks.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
