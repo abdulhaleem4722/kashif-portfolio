@@ -32,32 +32,41 @@ export const hero = {
 }
 
 export const howIHelp = {
+  title: 'How I Help Businesses Grow Through SEO',
   intro:
-    'My SEO services cover every stage of search optimization, from research and strategy to technical fixes, content, and local visibility. The goal is a website that is easy for Google to understand, easy for people to use, and built to grow steadily over time.',
+    'I help businesses improve their online visibility through practical SEO strategies. From keyword research and on-page optimization to technical SEO and link building, I focus on helping websites reach the right audience and build sustainable organic growth.',
   items: [
     {
-      title: 'Keyword Research & Strategy',
-      text: 'I identify the keywords your customers actually search for, based on search intent and competition, and turn them into a clear plan for your pages and content.',
+      title: 'Keyword Research',
+      text: 'I find relevant keywords based on search intent, competition, and business goals to help websites target the right audience.',
     },
     {
       title: 'On-Page SEO',
-      text: 'I optimize title tags, meta descriptions, heading structure, URLs, images, and internal linking so every page clearly answers the search query.',
+      text: 'I optimize title tags, meta descriptions, headings, content structure, and internal links to improve relevance and user experience.',
     },
     {
       title: 'Technical SEO',
-      text: 'I work on crawlability, indexing, page speed, mobile usability, site structure, sitemaps, and structured data, so search engines can access and understand your site properly.',
+      text: 'I help identify and fix technical issues related to crawling, indexing, website speed, mobile responsiveness, and site structure.',
     },
     {
-      title: 'Content Optimization',
-      text: 'I optimize existing content and plan new content around search intent. Natural, structured, and genuinely useful, never keyword stuffing.',
+      title: 'Off-Page SEO & Link Building',
+      text: 'I work on relevant link-building strategies to help websites strengthen their authority and improve search visibility.',
+    },
+    {
+      title: 'Content SEO',
+      text: 'I optimize website content around relevant keywords and search intent, making it useful, clear, and search-friendly.',
     },
     {
       title: 'Local SEO',
-      text: 'I help local businesses show up in nearby searches through Google Business Profile optimization, local keywords, and consistent business listings.',
+      text: 'I help local businesses improve their visibility in local search results through Google Business Profile optimization and local SEO strategies.',
     },
     {
-      title: 'SEO Audits & Reporting',
-      text: 'I review your site for issues and opportunities, give you a prioritized action plan, and track progress with Google Search Console and analytics.',
+      title: 'SEO Audit',
+      text: 'I analyze websites to identify SEO issues and opportunities, then provide a practical action plan for improvement.',
+    },
+    {
+      title: 'WordPress Website Development',
+      text: 'I build clean, responsive WordPress websites designed to provide a good user experience and support SEO best practices.',
     },
   ],
 }
@@ -78,32 +87,48 @@ export const skills = {
 }
 
 // TODO: Kashif ke asli projects daalein
+// ------------------------------------------------------------
+//  PROJECTS EDIT KARNE KA TAREEQA:
+//  - text    : project ki description
+//  - bullets : SEO ke kaam ki list (jitne chahein add/remove karein)
+//              Agar bullets khali hain ([]) to "SEO Work" wala hissa card mein nahi dikhta.
+//  - tags    : chhote labels (jaise 'Client Project')
+//  - link    : "View Website" ka link
+// ------------------------------------------------------------
 export const work = {
-  intro: 'Live projects showcasing SEO-optimized websites',
+  intro: 'SEO projects I have worked on, from my own blog to international client websites.',
   projects: [
     {
-      icon: '🛠️',
-      title: '[Project One Name]',
-      text: 'Short description of the project and what SEO work was done on it.',
-      bullets: ['Optimized meta tags and descriptions', 'Semantic HTML structure', 'Mobile-responsive design', 'Fast loading speed'],
-      tags: ['HTML/CSS/JS', 'SEO'],
-      link: '#',
+      icon: '📝',
+      title: 'Nexascopes.com',
+      text: 'My personal blogging website where I work on SEO, keyword research, content optimization, and technical improvements to build organic search visibility.',
+      bullets: [
+        'Keyword Research',
+        'On-Page SEO',
+        'Content Optimization',
+        'Technical SEO',
+        'WordPress Website Management',
+      ],
+      tags: ['Personal Project', 'SEO & Blogging'],
+      link: 'https://nexascopes.com',
     },
     {
-      icon: '🎯',
-      title: '[Project Two Name]',
-      text: 'Short description of the project and what SEO work was done on it.',
-      bullets: ['Comprehensive keyword optimization', 'Schema markup integration', 'Performance-optimized code', 'SEO-friendly URL structure'],
-      tags: ['SEO', 'Analytics'],
-      link: '#',
+      icon: '🤖',
+      title: 'Futurepedia.io',
+      text: 'SEO work for an AI-focused platform that helps users discover AI tools, explore workflows, and learn about practical AI applications.',
+      // TODO: Kashif ke asli SEO tasks yahan likhein, jaise 'Keyword research for AI tool categories'
+      bullets: [],
+      tags: ['Foreign Client Project', 'AI Platform'],
+      link: 'https://www.futurepedia.io/',
     },
     {
-      icon: '⚡',
-      title: '[Project Three Name]',
-      text: 'Short description of the project and what SEO work was done on it.',
-      bullets: ['Clean navigation structure', 'Optimized page titles', 'Fast load times', 'Mobile-first design'],
-      tags: ['Web', 'Utilities'],
-      link: '#',
+      icon: '🧭',
+      title: 'TourTexas.com',
+      text: 'SEO work for a Texas travel and tourism website featuring destinations, attractions, travel guides, and visitor information.',
+      // TODO: Kashif ke asli SEO tasks yahan likhein
+      bullets: [],
+      tags: ['Foreign Client Project', 'Travel & Tourism'],
+      link: 'https://www.tourtexas.com/',
     },
   ],
 }

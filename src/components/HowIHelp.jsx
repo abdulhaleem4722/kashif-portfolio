@@ -4,7 +4,7 @@ export default function HowIHelp() {
   return (
     <section id="how-i-help" className="section">
       <div className="container">
-        <h2 className="section-title">How I Help Websites Rank</h2>
+        <h2 className="section-title">{howIHelp.title}</h2>
         <p className="section-intro">{howIHelp.intro}</p>
         <div className="grid grid-2">
           {howIHelp.items.map((item, i) => (

@@ -421,6 +421,13 @@
   background: rgba(99, 102, 241, 0.16);
   color: #c7d2fe;
 }
+.project-card {
+  display: flex;
+  flex-direction: column;
+}
+.project-card .link {
+  margin-top: auto; /* link hamesha card ke neeche rahe */
+}
 .link {
   color: var(--accent);
   font-weight: 600;
