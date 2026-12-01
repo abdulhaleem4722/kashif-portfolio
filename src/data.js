@@ -25,31 +25,39 @@ export const navLinks = [
 
 export const hero = {
   title: 'Kashif – Freelance SEO Specialist & Digital Marketer',
-  subtitle: 'Helping Small Websites Rank Through Keyword Research & On-Page SEO',
+  subtitle: 'Helping Businesses Improve Google Rankings Through SEO',
   text:
-    'I help small businesses and personal websites improve search rankings through clean keyword research, on-page SEO, and SEO-focused content optimization. No shortcuts. Just structured SEO work that makes sense for Google and users.',
-  badges: ['SEO Expert', 'Keyword Research', 'Local SEO'],
+    'I help small businesses and websites improve their search visibility through keyword research, on-page SEO, technical SEO, and content optimization. My approach focuses on practical, user-friendly SEO strategies that support long-term growth.',
+  badges: ['SEO Expert', 'Technical SEO', 'Local SEO'],
 }
 
 export const howIHelp = {
   intro:
-    'My SEO services focus on practical search engine optimization that improves visibility without gimmicks. My approach is simple: understand what people search for, structure content properly, and make sure Google can read and rank the site.',
+    'My SEO services cover every stage of search optimization, from research and strategy to technical fixes, content, and local visibility. The goal is a website that is easy for Google to understand, easy for people to use, and built to grow steadily over time.',
   items: [
     {
-      title: 'Keyword Research',
-      text: 'I find keywords people actually search for. Not vanity terms. I look at search intent, competition level, and what makes sense for the site’s content.',
+      title: 'Keyword Research & Strategy',
+      text: 'I identify the keywords your customers actually search for, based on search intent and competition, and turn them into a clear plan for your pages and content.',
     },
     {
       title: 'On-Page SEO',
-      text: 'I optimize title tags, meta descriptions, heading structure (H1, H2, H3), and internal linking so the content clearly answers the search query.',
+      text: 'I optimize title tags, meta descriptions, heading structure, URLs, images, and internal linking so every page clearly answers the search query.',
+    },
+    {
+      title: 'Technical SEO',
+      text: 'I work on crawlability, indexing, page speed, mobile usability, site structure, sitemaps, and structured data, so search engines can access and understand your site properly.',
     },
     {
       title: 'Content Optimization',
-      text: 'I write and optimize content based on keyword research and search intent. Natural, structured, and useful — never keyword stuffing.',
+      text: 'I optimize existing content and plan new content around search intent. Natural, structured, and genuinely useful, never keyword stuffing.',
     },
     {
-      title: 'Basic Technical SEO',
-      text: 'Mobile responsiveness, page speed, clean HTML structure, crawlability, Google Search Console setup and sitemap submission.',
+      title: 'Local SEO',
+      text: 'I help local businesses show up in nearby searches through Google Business Profile optimization, local keywords, and consistent business listings.',
+    },
+    {
+      title: 'SEO Audits & Reporting',
+      text: 'I review your site for issues and opportunities, give you a prioritized action plan, and track progress with Google Search Console and analytics.',
     },
   ],
 }
@@ -57,15 +65,15 @@ export const howIHelp = {
 export const skills = {
   primary: [
     { icon: '🔍', title: 'Keyword Research', text: 'Finding high-value keywords and understanding search intent to drive targeted traffic.' },
-    { icon: '⚡', title: 'On-Page SEO', text: 'Optimizing titles, meta descriptions, content structure, and internal linking.' },
+    { icon: '⚡', title: 'On-Page SEO', text: 'Optimizing titles, meta descriptions, headings, content structure, and internal linking.' },
+    { icon: '🛠️', title: 'Technical SEO', text: 'Improving crawlability, indexing, site speed, mobile usability, and structured data.' },
     { icon: '📝', title: 'Content Optimization', text: 'Creating and optimizing SEO-focused content that matches user search intent.' },
-    { icon: '📍', title: 'Local SEO (Basic)', text: 'Local business optimization for better local search visibility.' },
   ],
   supporting: [
-    { icon: '🌐', title: 'SEO-friendly Website Structure', text: 'Building sites with clean structure and SEO fundamentals from the start.' },
-    { icon: '🤖', title: 'AI-assisted Content & Research', text: 'Using AI tools to speed up research while maintaining quality.' },
-    { icon: '💻', title: 'Basic HTML, CSS, JavaScript', text: 'Building responsive websites with SEO-ready structure.' },
-    { icon: '🚀', title: 'Website Deployment', text: 'Deploying and managing websites with proper hosting setup.' },
+    { icon: '📍', title: 'Local SEO', text: 'Google Business Profile and local search optimization for nearby customers.' },
+    { icon: '🔗', title: 'Off-Page SEO & Link Building', text: 'Building quality backlinks and authority through ethical, white-hat methods.' },
+    { icon: '📊', title: 'SEO Audits & Analytics', text: 'Site audits, Google Search Console, and performance tracking with clear reports.' },
+    { icon: '🌐', title: 'SEO-friendly Website Structure', text: 'Clean site architecture and fundamentals so a website is built to rank from the start.' },
   ],
 }
 
