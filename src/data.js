@@ -159,25 +159,34 @@ export const testimonials = [
   { name: '[Client Name]', role: 'Startup Founder', text: 'Client review yahan aayega. Asli feedback hi use karein.' },
 ]
 
+// FAQ edit karne ke liye: sirf q (sawal) aur a (jawab) badlein. Google ke liye FAQ structured data khud update ho jata hai.
 export const faqs = [
   {
-    q: 'What does an SEO specialist do?',
-    a: 'An SEO specialist improves a website’s visibility in Google and other search engines: keyword research, on-page SEO (title tags, meta descriptions, headings, internal linking), content optimization matched to search intent, and technical basics like crawlability, mobile responsiveness, and page speed.',
+    q: 'What SEO services do you offer?',
+    a: 'I offer keyword research, on-page SEO, technical SEO, content optimization, local SEO, link building, and SEO audits to help improve website visibility.',
+  },
+  {
+    q: 'How do you start an SEO project?',
+    a: 'I start by understanding your business goals and reviewing your website. Then I identify SEO opportunities and create a practical plan based on your needs.',
   },
   {
     q: 'How long does SEO take to show results?',
-    a: 'SEO is a long-term investment. Most websites start seeing meaningful movement in 3 to 6 months, depending on competition, the site’s current state, and how consistently the work is done.',
+    a: 'SEO usually takes several months to show meaningful results. The timeline depends on your website, competition, current SEO condition, and consistency of implementation.',
   },
   {
     q: 'Do you guarantee first-page Google rankings?',
-    a: 'No honest SEO specialist can guarantee a #1 ranking. What I guarantee is clean, structured, white-hat SEO work: proper keyword targeting, optimized on-page elements, quality content, and a technically sound website.',
+    a: 'No one can guarantee specific Google rankings. I focus on ethical SEO practices, quality optimization, and long-term organic growth.',
   },
   {
-    q: 'Which SEO tools do you use?',
-    a: 'Google Keyword Planner and Ubersuggest for keyword research, Google Search Console for indexing and performance monitoring, and manual SERP analysis to understand search intent and competition.',
+    q: 'Do you work with international clients?',
+    a: 'Yes, I work with businesses and websites targeting international markets, including the USA, UK, Canada, and other countries.',
   },
   {
-    q: 'How can I hire you for SEO work?',
-    a: 'Send an email or call using the details in the Contact section below, or fill in the contact form and I will get back to you.',
+    q: 'How do you measure SEO performance?',
+    a: 'I monitor key metrics such as organic clicks, impressions, keyword visibility, and website performance using tools like Google Search Console and Google Analytics.',
+  },
+  {
+    q: 'How much do your SEO services cost?',
+    a: 'Pricing depends on your website\u2019s needs, project scope, and competition. Contact me with your requirements for a tailored quote.',
   },
 ]
