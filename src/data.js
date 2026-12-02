@@ -152,11 +152,26 @@ export const experience = [
   },
 ]
 
-// TODO: sirf asli client reviews rakhein — in placeholders ko publish na karein
+// Client reviews. Naya review add karne ke liye ek { name, role, text } block copy karein.
 export const testimonials = [
-  { name: '[Client Name]', role: 'Business Owner', text: 'Client review yahan aayega. Asli feedback hi use karein.' },
-  { name: '[Client Name]', role: 'Blogger', text: 'Client review yahan aayega. Asli feedback hi use karein.' },
-  { name: '[Client Name]', role: 'Startup Founder', text: 'Client review yahan aayega. Asli feedback hi use karein.' },
+  {
+    name: 'Jason Reynolds',
+    photo: '/clients/jason-reynolds.jpg', // photo public/clients/ folder mein hai (khali chhorein to initials dikhte hain)
+    role: 'Digital Growth Lead',
+    text: 'Great experience! He handled everything from technical SEO fixes to content optimization seamlessly. Our website runs smoother and ranks much better on Google now. Highly recommended for anyone looking to grow their blog or business.',
+  },
+  {
+    name: 'Emily Carter',
+    photo: '/clients/emily-carter.jpg', // photo public/clients/ folder mein hai (khali chhorein to initials dikhte hain)
+    role: 'Content & Marketing Manager',
+    text: 'He truly understands the fast-moving AI space. From optimizing tool comparison pages to structuring content around practical AI workflows, he helped us capture high-intent organic search traffic consistently.',
+  },
+  {
+    name: 'Zain Ahmed',
+    photo: '/clients/zain-ahmed.jpg', // photo public/clients/ folder mein hai (khali chhorein to initials dikhte hain)
+    role: 'Founder & Blogger',
+    text: 'Fantastic SEO specialist for travel & tourism! Boosted our organic rankings for regional destinations, attractions, and visitor guides.',
+  },
 ]
 
 // FAQ edit karne ke liye: sirf q (sawal) aur a (jawab) badlein. Google ke liye FAQ structured data khud update ho jata hai.

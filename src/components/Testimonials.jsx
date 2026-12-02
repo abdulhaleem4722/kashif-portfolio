@@ -15,7 +15,7 @@ export default function Testimonials() {
       <div className="container">
         <h2 className="section-title">Client Testimonials</h2>
         <p className="section-intro">
-          What clients say about my SEO work — keyword research, on-page SEO &amp; content optimization
+          What clients say about working with me on their SEO
         </p>
         <div className="grid grid-3">
           {testimonials.map((t, i) => (
@@ -23,7 +23,13 @@ export default function Testimonials() {
               <div className="stars">★★★★★</div>
               <p>“{t.text}”</p>
               <div className="person">
-                <span className="avatar">{initials(t.name)}</span>
+                <span className="avatar">
+                  {t.photo ? (
+                    <img src={t.photo} alt={t.name} width="48" height="48" loading="lazy" />
+                  ) : (
+                    initials(t.name)
+                  )}
+                </span>
                 <div>
                   <strong>{t.name}</strong>
                   <span>{t.role}</span>
