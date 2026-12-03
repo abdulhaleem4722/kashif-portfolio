@@ -17,7 +17,7 @@ export const navLinks = [
   { label: 'How I Help', href: '#how-i-help' },
   { label: 'Skills', href: '#skills' },
   { label: 'My Work', href: '#work' },
-  { label: 'Projects', href: '#experience' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Testimonials', href: '#testimonials' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
@@ -35,47 +35,64 @@ export const howIHelp = {
   title: 'How I Help Businesses Grow Through SEO',
   intro:
     'I help businesses improve their online visibility through practical SEO strategies. From keyword research and on-page optimization to technical SEO and link building, I focus on helping websites reach the right audience and build sustainable organic growth.',
-  // icon options: search, file, code, link, pen, pin, clipboard, monitor
+  // icon options: search, file, code, link, pen, pin, clipboard, monitor, chart, layers
+  // points = card ke andar check-list, tools = side box mein tools ke naam
   items: [
     {
       title: 'Keyword Research',
       icon: 'search',
       text: 'I find relevant keywords based on search intent, competition, and business goals to help websites target the right audience.',
+      points: ['Understanding what your customers search for', 'Mapping search intent to the right pages', 'Finding long-tail, low-competition keywords', 'Competitor keyword analysis'],
+      tools: ['Semrush', 'Ahrefs', 'Keyword Planner', 'AlsoAsked'],
     },
     {
       title: 'On-Page SEO',
       icon: 'file',
       text: 'I optimize title tags, meta descriptions, headings, content structure, and internal links to improve relevance and user experience.',
+      points: ['Title tags and meta descriptions', 'Proper heading structure (H1, H2, H3)', 'URL structure, internal linking, and image alt text', 'Optimizing content for search intent'],
+      tools: ['Yoast SEO', 'Rank Math', 'Surfer SEO', 'Search Console'],
     },
     {
       title: 'Technical SEO',
       icon: 'code',
       text: 'I help identify and fix technical issues related to crawling, indexing, website speed, mobile responsiveness, and site structure.',
+      points: ['Fixing crawling and indexing issues', 'Site speed and Core Web Vitals (LCP, INP, CLS)', 'XML sitemaps, robots.txt, canonicals, and redirects', 'Schema markup (structured data)'],
+      tools: ['Screaming Frog', 'Sitebulb', 'PageSpeed Insights', 'Lighthouse'],
     },
     {
       title: 'Off-Page SEO & Link Building',
       icon: 'link',
       text: 'I work on relevant link-building strategies to help websites strengthen their authority and improve search visibility.',
+      points: ['Building quality backlinks', 'Guest posting and digital PR', 'Outreach emails that get replies', 'Identifying and avoiding spam links'],
+      tools: ['Majestic', 'Hunter.io', 'BuzzStream', 'Pitchbox'],
     },
     {
       title: 'Content SEO',
       icon: 'pen',
       text: 'I optimize website content around relevant keywords and search intent, making it useful, clear, and search-friendly.',
+      points: ['Content strategy and topic clusters', 'Clear, helpful, search-friendly writing', 'Updating older content', 'Following E-E-A-T principles'],
+      tools: ['Surfer SEO', 'Clearscope', 'Frase', 'Google Trends'],
     },
     {
       title: 'Local SEO',
       icon: 'pin',
       text: 'I help local businesses improve their visibility in local search results through Google Business Profile optimization and local SEO strategies.',
+      points: ['Optimizing your Google Business Profile', 'Reviews and local citations', 'Local keyword targeting'],
+      tools: ['Business Profile', 'BrightLocal', 'Whitespark'],
     },
     {
       title: 'SEO Audit',
       icon: 'clipboard',
       text: 'I analyze websites to identify SEO issues and opportunities, then provide a practical action plan for improvement.',
+      points: ['Finding SEO issues and opportunities', 'A practical, prioritized action plan', 'Tracking traffic, rankings, and conversions', 'Clear client reports'],
+      tools: ['Screaming Frog', 'Search Console', 'Google Analytics (GA4)', 'Looker Studio'],
     },
     {
       title: 'WordPress Website Development',
       icon: 'monitor',
       text: 'I build clean, responsive WordPress websites designed to provide a good user experience and support SEO best practices.',
+      points: ['Clean, responsive WordPress websites', 'A good user experience', 'Built to support SEO best practices', 'Basic HTML and CSS customization'],
+      tools: ['Yoast SEO', 'Rank Math', 'All in One SEO'],
     },
   ],
 }
@@ -227,6 +244,61 @@ export const tools = [
 ]
 
 // ------------------------------------------------------------
+//  CASE STUDIES (How I Help ke neeche wala hissa)
+//  Har project ke liye:
+//   - challenge : kaam shuru karne se pehle kya masla tha (khali ho to nahi dikhta)
+//   - work      : SEO tasks ki list (khali ho to nahi dikhta)
+//   - result    : asli natija, arsay ke saath (khali ho to nahi dikhta)
+//   - stats     : asli numbers, jaise { value: '+45%', label: 'Organic clicks' }
+//                 (khali [] ho to dabbe nahi dikhte, aur aap sirf ASLI numbers hi likhein)
+//   - image     : website screenshot, jaise '/case-studies/futurepedia.jpg'
+//                 ('' ho to browser-frame wala design dikhta hai)
+// ------------------------------------------------------------
+export const caseStudies = {
+  label: 'CASE STUDIES',
+  title: 'Real Projects, Real SEO Work',
+  intro: 'A closer look at the projects I have worked on and the SEO work behind them.',
+  items: [
+    {
+      title: 'Futurepedia.io',
+      tags: ['Foreign Client', 'AI Platform'],
+      summary:
+        'SEO work for an AI-focused platform that helps users discover AI tools, explore workflows, and learn about practical AI applications.',
+      image: '/case-studies/futurepedia.webp',
+      stats: [],
+      challenge: '',
+      work: [],
+      result: '',
+      link: 'https://www.futurepedia.io/',
+    },
+    {
+      title: 'TourTexas.com',
+      tags: ['Foreign Client', 'Travel & Tourism'],
+      summary:
+        'SEO work for a Texas travel and tourism website featuring destinations, attractions, travel guides, and visitor information.',
+      image: '/case-studies/tourtexas.webp',
+      stats: [],
+      challenge: '',
+      work: [],
+      result: '',
+      link: 'https://www.tourtexas.com/',
+    },
+    {
+      title: 'Nexascopes.com',
+      tags: ['Personal Project', 'SEO & Blogging', 'WordPress'],
+      summary:
+        'My personal blogging website where I work on SEO, keyword research, content optimization, and technical improvements to build organic search visibility.',
+      image: '/case-studies/nexascopes.webp',
+      stats: [],
+      challenge: '',
+      work: ['Keyword Research', 'On-Page SEO', 'Content Optimization', 'Technical SEO', 'WordPress Website Management'],
+      result: '',
+      link: 'https://nexascopes.com',
+    },
+  ],
+}
+
+// ------------------------------------------------------------
 //  PROJECTS EDIT KARNE KA TAREEQA:
 //  - text    : project ki description
 //  - bullets : SEO ke kaam ki list (jitne chahein add/remove karein)
@@ -272,24 +344,48 @@ export const work = {
   ],
 }
 
-// TODO: asli experience daalein
-export const experience = [
-  {
-    title: 'Portfolio Website SEO Optimization',
-    sub: 'Personal Project – SEO Implementation',
-    text: 'Built a responsive portfolio site with SEO-ready structure. Optimized title tags, meta descriptions, heading hierarchy, internal linking and semantic HTML.',
-  },
-  {
-    title: 'Small Business Website SEO Setup',
-    sub: 'Practice Project – On-Page Optimization',
-    text: 'Keyword research for local search terms, restructured content with proper headings, optimized meta tags and improved internal linking.',
-  },
-  {
-    title: 'Freelance SEO Specialist',
-    sub: 'Self-Employed – Ongoing',
-    text: 'Keyword research, on-page SEO and content optimization for small websites, with focus on crawlability and mobile optimization.',
-  },
-]
+// ------------------------------------------------------------
+//  EXPERIENCE / JOURNEY (timeline wala section)
+//  - items         : har ek ka { label, period, title, place, text, tags }
+//                    period khali ('') ho to date wala chip nahi dikhta.
+//                    Naya item add karne ke liye ek block copy karein.
+//  - stats         : asli numbers, jaise { value: '3+', label: 'Years of experience' }
+//                    (khali [] ho to ye patti nahi dikhti. Sirf ASLI numbers likhein.)
+//  - certifications: sirf wo certificates jo asal mein mile hon, jaise 'Semrush Academy: SEO Toolkit'
+//                    (khali [] ho to ye hissa nahi dikhta)
+// ------------------------------------------------------------
+export const experience = {
+  title: 'My SEO Journey',
+  intro: 'Where I have worked, what I have worked on, and how my SEO experience has grown.',
+  stats: [],
+  items: [
+    {
+      label: 'Current',
+      period: '', // jaise '2024 – Present'
+      title: 'Freelance SEO Specialist',
+      place: 'Self-Employed',
+      text: 'Providing keyword research, on-page SEO, technical SEO, content optimization, local SEO, and SEO audits for businesses and websites.',
+      tags: ['Keyword Research', 'Technical SEO', 'Content SEO', 'Local SEO'],
+    },
+    {
+      label: 'Client Work',
+      period: '',
+      title: 'SEO for International Websites',
+      place: 'Futurepedia.io (AI) and TourTexas.com (Travel & Tourism)',
+      text: 'Worked on SEO for foreign client websites in the AI tools and travel & tourism industries.',
+      tags: ['International SEO', 'AI Platform', 'Travel & Tourism'],
+    },
+    {
+      label: 'Personal Project',
+      period: '',
+      title: 'Nexascopes.com',
+      place: 'SEO & Blogging',
+      text: 'Building organic search visibility for my own blog through keyword research, content optimization, technical improvements, and WordPress management.',
+      tags: ['WordPress', 'Content Optimization', 'On-Page SEO'],
+    },
+  ],
+  certifications: [],
+}
 
 // Client reviews. Naya review add karne ke liye ek { name, role, text } block copy karein.
 export const testimonials = [
