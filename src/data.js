@@ -7,8 +7,8 @@ export const site = {
   name: 'Kashif',
   role: 'Freelance SEO Specialist',
   email: 'kashif@example.com', // TODO: Kashif ki asli email
-  phone: '+92 300 0000000', // TODO: Kashif ka asli number
-  location: 'Pakistan', // TODO: shehar likh dein
+  phone: '+92 314 7553491',
+  location: 'Gulfishan Colony, opposite Moon Pharmacy, AS Institution, Faisalabad, Pakistan',
   photo: '/profile.jpg', // photo public/ folder mein profile.jpg naam se rakhein
 }
 
@@ -35,58 +35,197 @@ export const howIHelp = {
   title: 'How I Help Businesses Grow Through SEO',
   intro:
     'I help businesses improve their online visibility through practical SEO strategies. From keyword research and on-page optimization to technical SEO and link building, I focus on helping websites reach the right audience and build sustainable organic growth.',
+  // icon options: search, file, code, link, pen, pin, clipboard, monitor
   items: [
     {
       title: 'Keyword Research',
+      icon: 'search',
       text: 'I find relevant keywords based on search intent, competition, and business goals to help websites target the right audience.',
     },
     {
       title: 'On-Page SEO',
+      icon: 'file',
       text: 'I optimize title tags, meta descriptions, headings, content structure, and internal links to improve relevance and user experience.',
     },
     {
       title: 'Technical SEO',
+      icon: 'code',
       text: 'I help identify and fix technical issues related to crawling, indexing, website speed, mobile responsiveness, and site structure.',
     },
     {
       title: 'Off-Page SEO & Link Building',
+      icon: 'link',
       text: 'I work on relevant link-building strategies to help websites strengthen their authority and improve search visibility.',
     },
     {
       title: 'Content SEO',
+      icon: 'pen',
       text: 'I optimize website content around relevant keywords and search intent, making it useful, clear, and search-friendly.',
     },
     {
       title: 'Local SEO',
+      icon: 'pin',
       text: 'I help local businesses improve their visibility in local search results through Google Business Profile optimization and local SEO strategies.',
     },
     {
       title: 'SEO Audit',
+      icon: 'clipboard',
       text: 'I analyze websites to identify SEO issues and opportunities, then provide a practical action plan for improvement.',
     },
     {
       title: 'WordPress Website Development',
+      icon: 'monitor',
       text: 'I build clean, responsive WordPress websites designed to provide a good user experience and support SEO best practices.',
     },
   ],
 }
 
-export const skills = {
-  primary: [
-    { icon: '🔍', title: 'Keyword Research', text: 'Finding high-value keywords and understanding search intent to drive targeted traffic.' },
-    { icon: '⚡', title: 'On-Page SEO', text: 'Optimizing titles, meta descriptions, headings, content structure, and internal linking.' },
-    { icon: '🛠️', title: 'Technical SEO', text: 'Improving crawlability, indexing, site speed, mobile usability, and structured data.' },
-    { icon: '📝', title: 'Content Optimization', text: 'Creating and optimizing SEO-focused content that matches user search intent.' },
-  ],
-  supporting: [
-    { icon: '📍', title: 'Local SEO', text: 'Google Business Profile and local search optimization for nearby customers.' },
-    { icon: '🔗', title: 'Off-Page SEO & Link Building', text: 'Building quality backlinks and authority through ethical, white-hat methods.' },
-    { icon: '📊', title: 'SEO Audits & Analytics', text: 'Site audits, Google Search Console, and performance tracking with clear reports.' },
-    { icon: '🌐', title: 'SEO-friendly Website Structure', text: 'Clean site architecture and fundamentals so a website is built to rank from the start.' },
-  ],
+// ------------------------------------------------------------
+//  SKILLS: har card ka title, icon aur points yahan se badalte hain.
+//  icon options: search, file, code, link, pen, pin, chart, layers
+// ------------------------------------------------------------
+export const skills = [
+  {
+    icon: 'search',
+    title: 'Keyword Research',
+    points: [
+      'Finding what users search for',
+      'Understanding search intent (informational, commercial, transactional, navigational)',
+      'Finding long-tail and low-competition keywords',
+      'Competitor keyword analysis',
+    ],
+  },
+  {
+    icon: 'file',
+    title: 'On-Page SEO',
+    points: [
+      'Writing title tags and meta descriptions',
+      'Structuring headings (H1, H2, H3) properly',
+      'URL structure, internal linking, and image alt text',
+      'Optimizing content for search intent',
+    ],
+  },
+  {
+    icon: 'code',
+    title: 'Technical SEO',
+    points: [
+      'Fixing crawling and indexing issues',
+      'Improving site speed and Core Web Vitals (LCP, INP, CLS)',
+      'Mobile-friendly design',
+      'XML sitemaps, robots.txt, canonical tags, and redirects',
+      'Schema markup (structured data)',
+    ],
+  },
+  {
+    icon: 'link',
+    title: 'Off-Page SEO',
+    points: [
+      'Building quality backlinks',
+      'Guest posting and digital PR',
+      'Writing outreach emails',
+      'Identifying and avoiding spam links',
+    ],
+  },
+  {
+    icon: 'pen',
+    title: 'Content',
+    points: [
+      'Content strategy and topic clusters',
+      'Writing clear, helpful content',
+      'Updating older content',
+      'Following E-E-A-T (Experience, Expertise, Authoritativeness, Trust)',
+    ],
+  },
+  {
+    icon: 'pin',
+    title: 'Local & E-commerce SEO',
+    points: [
+      'Optimizing Google Business Profile',
+      'Reviews and local citations',
+      'Optimizing product and category pages',
+    ],
+  },
+  {
+    icon: 'chart',
+    title: 'Analytics & Reporting',
+    points: ['Tracking traffic, rankings, and conversions', 'Creating client reports'],
+  },
+  {
+    icon: 'layers',
+    title: 'Additional Skills',
+    points: [
+      'Basic HTML, CSS, and WordPress',
+      'Optimizing for AI search (Google AI Overviews, ChatGPT)',
+      'Staying up to date with Google algorithm updates',
+      'Communication and client handling',
+    ],
+  },
+]
+
+// ------------------------------------------------------------
+//  TOOLS: neeche ki patti (marquee) mein ye chalte hain.
+//  Naya tool add karne ke liye { name: 'Tool Name', cat: 'category' } likhein.
+//  cat options: google, allinone, keyword, technical, speed, content,
+//               wordpress, backlinks, local, reporting, bing
+// ------------------------------------------------------------
+export const toolsIntro =
+  'I use different tools depending on each project. These are the ones I rely on most often.'
+
+export const toolCategories = {
+  google: '#4285f4',
+  allinone: '#f97316',
+  keyword: '#14b8a6',
+  technical: '#8b5cf6',
+  speed: '#22c55e',
+  content: '#ec4899',
+  wordpress: '#0ea5e9',
+  backlinks: '#eab308',
+  local: '#ef4444',
+  reporting: '#6366f1',
+  bing: '#0891b2',
 }
 
-// TODO: Kashif ke asli projects daalein
+export const tools = [
+  { name: 'Search Console', cat: 'google' },
+  { name: 'Google Analytics (GA4)', cat: 'google' },
+  { name: 'Keyword Planner', cat: 'google' },
+  { name: 'Google Trends', cat: 'google' },
+  { name: 'Tag Manager', cat: 'google' },
+  { name: 'Business Profile', cat: 'google' },
+  { name: 'Semrush', cat: 'allinone' },
+  { name: 'Ahrefs', cat: 'allinone' },
+  { name: 'Moz Pro', cat: 'allinone' },
+  { name: 'SE Ranking', cat: 'allinone' },
+  { name: 'Ubersuggest', cat: 'allinone' },
+  { name: 'Serpstat', cat: 'allinone' },
+  { name: 'KWFinder', cat: 'keyword' },
+  { name: 'AnswerThePublic', cat: 'keyword' },
+  { name: 'Keywords Everywhere', cat: 'keyword' },
+  { name: 'AlsoAsked', cat: 'keyword' },
+  { name: 'Screaming Frog', cat: 'technical' },
+  { name: 'Sitebulb', cat: 'technical' },
+  { name: 'PageSpeed Insights', cat: 'speed' },
+  { name: 'Lighthouse', cat: 'speed' },
+  { name: 'GTmetrix', cat: 'speed' },
+  { name: 'WebPageTest', cat: 'speed' },
+  { name: 'Surfer SEO', cat: 'content' },
+  { name: 'Clearscope', cat: 'content' },
+  { name: 'Frase', cat: 'content' },
+  { name: 'Yoast SEO', cat: 'wordpress' },
+  { name: 'Rank Math', cat: 'wordpress' },
+  { name: 'All in One SEO', cat: 'wordpress' },
+  { name: 'Majestic', cat: 'backlinks' },
+  { name: 'Hunter.io', cat: 'backlinks' },
+  { name: 'BuzzStream', cat: 'backlinks' },
+  { name: 'Pitchbox', cat: 'backlinks' },
+  { name: 'BrightLocal', cat: 'local' },
+  { name: 'Whitespark', cat: 'local' },
+  { name: 'Looker Studio', cat: 'reporting' },
+  { name: 'Google Sheets', cat: 'reporting' },
+  { name: 'Excel', cat: 'reporting' },
+  { name: 'Bing Webmaster Tools', cat: 'bing' },
+]
+
 // ------------------------------------------------------------
 //  PROJECTS EDIT KARNE KA TAREEQA:
 //  - text    : project ki description

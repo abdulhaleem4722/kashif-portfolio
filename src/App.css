@@ -5,7 +5,7 @@
   --card: #1e293b;
   --card-border: #2b3a55;
   --text: #e2e8f0;
-  --muted: #94a3b8;
+  --muted: #cbd5e1; /* chhota text: light grey, saaf parhne ke liye */
   --accent: #3b82f6;
   --accent-2: #6366f1;
   --radius: 14px;
@@ -368,6 +368,27 @@
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
 }
 
+/* services ke icons */
+.svc-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 16px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.28);
+  transition: transform 0.25s ease;
+}
+.svc-svg {
+  width: 26px;
+  height: 26px;
+}
+.svc-card:hover .svc-icon {
+  transform: translateY(-3px) rotate(-6deg) scale(1.06);
+}
+
 /* ---------- Skills ---------- */
 .skill-card {
   text-align: center;
@@ -379,6 +400,130 @@
 .skill-card h4 {
   margin: 10px 0 8px;
   font-size: 1.05rem;
+}
+
+/* skills cards (points wali list) */
+.skill-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+.skill-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+.skill-box li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.skill-box li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg) scale(0.85);
+}
+
+/* tools ki chalti hui patti (marquee) */
+.tools {
+  margin-top: 84px;
+}
+.tools-title {
+  text-align: center;
+  font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+}
+.tools-intro {
+  text-align: center;
+  color: var(--muted);
+  max-width: 620px;
+  margin: 10px auto 0;
+}
+.marquee {
+  display: grid;
+  gap: 14px;
+  margin-top: 34px;
+  padding: 6px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.marquee-row {
+  display: flex;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+  animation: marquee var(--dur, 55s) linear infinite;
+  animation-direction: var(--dir, normal);
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused; /* mouse le jayen to ruk jati hai */
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.chip:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.chip-badge {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none !important;
+  }
+  .marquee-track[aria-hidden='true'] {
+    display: none;
+  }
+  .marquee-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 /* ---------- Work ---------- */
