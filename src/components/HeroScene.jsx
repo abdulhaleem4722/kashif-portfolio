@@ -17,7 +17,7 @@ export default function HeroScene() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-45 [mask-image:linear-gradient(to_bottom,black_0%,black_55%,transparent_100%)] md:opacity-70 md:[mask-image:linear-gradient(to_right,transparent_42%,black_78%)] [perspective:1500px]"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-40 [mask-image:linear-gradient(to_bottom,black_0%,black_28%,transparent_62%)] md:opacity-70 md:[mask-image:linear-gradient(to_right,transparent_42%,black_78%)] [perspective:1500px]"
     >
       <div
         className="absolute -right-[30%] top-[2%] h-[900px] w-[900px] origin-top-right scale-[0.7] md:-right-[24%] md:-top-[36%] md:origin-center md:scale-100 animate-drift motion-reduce:animate-none [transform-style:preserve-3d] [transform:rotateX(38deg)_rotateZ(-22deg)] md:[transform:rotateX(52deg)_rotateZ(-28deg)]"

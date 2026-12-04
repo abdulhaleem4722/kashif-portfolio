@@ -1511,3 +1511,62 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Mobile: hero poori screen bhare, navbar ke neeche se shuru, buttons nazar aayen ---------- */
+@media (max-width: 640px) {
+  .hero {
+    padding: 46px 0 28px;
+    min-height: calc(100svh - 82px);
+    display: flex;
+    align-items: center;
+  }
+  .hero-inner {
+    gap: 12px;
+    width: min(1140px, 100% - 32px);
+  }
+  .hero-photo {
+    gap: 10px;
+  }
+  .photo-frame {
+    width: min(132px, 38vw);
+  }
+  .hero .badge {
+    font-size: 0.7rem;
+    padding: 4px 9px;
+  }
+  .hero .badges {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .hero h1 {
+    font-size: 1.55rem;
+    margin-bottom: 8px;
+  }
+  .hero h2 {
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-buttons .btn {
+    width: 100%;
+    max-width: 228px;
+    padding: 11px 18px;
+    text-align: center;
+    font-size: 0.93rem;
+  }
+}
+
+/* side se aane wali animations ki wajah se mobile par aadha-adhoora horizontal scroll na aaye */
+html,
+body {
+  overflow-x: clip;
+}
