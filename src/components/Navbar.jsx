@@ -5,6 +5,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(navLinks[0].href)
   const [scrolled, setScrolled] = useState(false)
+  const [imgFailed, setImgFailed] = useState(false)
   const [pill, setPill] = useState({ left: 0, width: 0, ready: false })
   const linkRefs = useRef({})
 
@@ -66,8 +67,20 @@ export default function Navbar() {
         }`}
       >
         <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
-          <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm">
-            {site.name.charAt(0)}
+          {/* Logo: hero wali hi photo (face par zoom). Photo na mile to naam ka pehla harf */}
+          <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm ring-2 ring-blue-500/70">
+            {imgFailed ? (
+              site.name.charAt(0)
+            ) : (
+              <img
+                src={site.photo}
+                alt={site.name}
+                width="36"
+                height="36"
+                className="size-full origin-top scale-[1.9] object-cover object-top"
+                onError={() => setImgFailed(true)}
+              />
+            )}
           </span>
           {site.name}
         </a>
