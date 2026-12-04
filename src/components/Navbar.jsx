@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { navLinks, site } from '../data'
+import ThemeToggle from './ThemeToggle'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
@@ -62,11 +63,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-3 z-50 px-3">
       <div
-        className={`relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full border border-white/10 px-3 py-2 pl-5 backdrop-blur-xl transition-all duration-300 ${
-          scrolled ? 'bg-slate-900/85 shadow-xl shadow-black/40' : 'bg-slate-900/55 shadow-lg shadow-black/20'
+        className={`relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full border border-[color:var(--nav-border)] px-3 py-2 pl-5 backdrop-blur-xl transition-all duration-300 ${
+          scrolled
+            ? 'bg-[var(--nav-bg-scrolled)] shadow-[0_12px_32px_var(--nav-shadow)]'
+            : 'bg-[var(--nav-bg)] shadow-[0_6px_20px_var(--nav-shadow)]'
         }`}
       >
-        <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+        <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[color:var(--strong)]">
           {/* Logo: hero wali hi photo (face par zoom). Photo na mile to naam ka pehla harf */}
           <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm ring-2 ring-blue-500/70">
             {imgFailed ? (
@@ -85,20 +88,23 @@ export default function Navbar() {
           {site.name}
         </a>
 
-        <button
-          className="grid size-10 place-items-center gap-1 rounded-full border border-white/15 bg-transparent p-0 lg:hidden"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <span className="block h-0.5 w-5 rounded bg-white" />
-          <span className="block h-0.5 w-5 rounded bg-white" />
-          <span className="block h-0.5 w-5 rounded bg-white" />
-        </button>
+        <div className="order-3 flex items-center gap-2">
+          <button
+            className="grid size-10 place-items-center gap-1 rounded-full border border-[color:var(--nav-border)] bg-transparent p-0 lg:hidden"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            <span className="block h-0.5 w-5 rounded bg-[var(--strong)]" />
+            <span className="block h-0.5 w-5 rounded bg-[var(--strong)]" />
+            <span className="block h-0.5 w-5 rounded bg-[var(--strong)]" />
+          </button>
+          <ThemeToggle />
+        </div>
 
         <nav
           aria-label="Main navigation"
-          className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full mt-2 flex-col gap-1 rounded-3xl border border-white/10 bg-slate-900/95 p-2 backdrop-blur-xl lg:relative lg:top-auto lg:mt-0 lg:flex lg:flex-row lg:items-center lg:gap-0.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none`}
+          className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full mt-2 flex-col gap-1 rounded-3xl border border-[color:var(--nav-border)] bg-[var(--nav-menu-bg)] p-2 backdrop-blur-xl lg:relative lg:top-auto lg:mt-0 lg:flex lg:flex-row lg:items-center lg:gap-0.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none`}
         >
           {/* sliding highlight (sirf desktop) */}
           <span
@@ -122,8 +128,8 @@ export default function Navbar() {
                 }}
                 className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 max-lg:rounded-2xl max-lg:py-3 ${
                   on
-                    ? 'text-white max-lg:bg-blue-500/20 max-lg:shadow-[inset_3px_0_0_#3b82f6]'
-                    : 'text-slate-300 hover:text-white max-lg:hover:bg-white/5'
+                    ? 'text-white max-lg:bg-blue-500/20 max-lg:text-[color:var(--strong)] max-lg:shadow-[inset_3px_0_0_#3b82f6]'
+                    : 'text-[color:var(--nav-text)] hover:text-[color:var(--strong)] max-lg:hover:bg-[var(--nav-hover)]'
                 }`}
               >
                 {l.label}

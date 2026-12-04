@@ -1,7 +1,7 @@
 // Hero ke peeche chalne wala SEO "scene": tirchhi (3D tilted) screens jo halki halki tairti rehti hain.
 // Sirf decoration hai (aria-hidden). Styling Tailwind classes se.
 const card =
-  'absolute rounded-2xl border border-white/10 bg-slate-900/85 p-4 shadow-2xl shadow-blue-950/60 backdrop-blur animate-float-card motion-reduce:animate-none'
+  'absolute rounded-2xl border border-[color:var(--scene-border)] bg-[var(--scene-card)] p-4 shadow-[0_25px_50px_-12px_var(--scene-shadow)] backdrop-blur animate-float-card motion-reduce:animate-none'
 
 function Dots() {
   return (
@@ -37,16 +37,16 @@ export default function HeroScene() {
             <b className="block text-[14px] font-medium text-blue-800">Your Business – Trusted Local Service</b>
             Optimized title, fast loading, helpful content…
           </div>
-          <div className="mt-2 space-y-2 px-1 text-[11px] text-slate-400">
-            <div>competitor-one.com<b className="block text-[13px] font-medium text-slate-300">Competitor One – Services</b></div>
-            <div>competitor-two.com<b className="block text-[13px] font-medium text-slate-300">Competitor Two – Home</b></div>
+          <div className="mt-2 space-y-2 px-1 text-[11px] text-[color:var(--scene-t3)]">
+            <div>competitor-one.com<b className="block text-[13px] font-medium text-[color:var(--scene-t2)]">Competitor One – Services</b></div>
+            <div>competitor-two.com<b className="block text-[13px] font-medium text-[color:var(--scene-t2)]">Competitor Two – Home</b></div>
           </div>
         </div>
 
         {/* 2. Ranking graph */}
         <div className={`${card} left-[420px] top-0 w-[320px] [animation-delay:-2s]`}>
           <Dots />
-          <p className="mb-2 text-[12px] font-semibold text-slate-200">Organic traffic trend</p>
+          <p className="mb-2 text-[12px] font-semibold text-[color:var(--scene-t1)]">Organic traffic trend</p>
           <svg viewBox="0 0 300 120" className="h-[120px] w-full">
             <defs>
               <linearGradient id="hs-line" x1="0" x2="1">
@@ -71,8 +71,8 @@ export default function HeroScene() {
         {/* 3. Technical audit checklist */}
         <div className={`${card} left-6 top-[380px] w-[300px] [animation-delay:-4s]`}>
           <Dots />
-          <p className="mb-2 text-[12px] font-semibold text-slate-200">SEO audit checklist</p>
-          <ul className="space-y-2 text-[12px] text-slate-300">
+          <p className="mb-2 text-[12px] font-semibold text-[color:var(--scene-t1)]">SEO audit checklist</p>
+          <ul className="space-y-2 text-[12px] text-[color:var(--scene-t2)]">
             {['Title & meta tags', 'Mobile friendly', 'Page speed', 'Sitemap & robots.txt', 'Schema markup'].map((t, i) => (
               <li key={t} className="flex items-center gap-2 animate-tick motion-reduce:animate-none" style={{ animationDelay: `${i * 0.35}s` }}>
                 <span className="grid size-4 place-items-center rounded-full bg-emerald-500/90 text-[10px] font-bold text-white">✓</span>
@@ -85,8 +85,8 @@ export default function HeroScene() {
         {/* 4. Keyword research */}
         <div className={`${card} left-[390px] top-[300px] w-[340px] [animation-delay:-1s]`}>
           <Dots />
-          <p className="mb-2 text-[12px] font-semibold text-slate-200">Keyword opportunities</p>
-          <div className="space-y-2.5 text-[11px] text-slate-300">
+          <p className="mb-2 text-[12px] font-semibold text-[color:var(--scene-t1)]">Keyword opportunities</p>
+          <div className="space-y-2.5 text-[11px] text-[color:var(--scene-t2)]">
             {[
               ['seo services', 'w-[88%]'],
               ['local seo near me', 'w-[66%]'],
@@ -95,7 +95,7 @@ export default function HeroScene() {
             ].map(([k, w]) => (
               <div key={k}>
                 <div className="mb-1 flex justify-between"><span>{k}</span><span className="text-emerald-400">↑</span></div>
-                <div className="h-1.5 rounded-full bg-slate-700">
+                <div className="h-1.5 rounded-full bg-[var(--scene-track)]">
                   <div className={`h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-400 ${w}`} />
                 </div>
               </div>
