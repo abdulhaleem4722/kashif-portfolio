@@ -1,26 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { navLinks, site } from '../data'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(navLinks[0].href)
+  const [scrolled, setScrolled] = useState(false)
+  const [pill, setPill] = useState({ left: 0, width: 0, ready: false })
+  const linkRefs = useRef({})
 
   // Scroll karte waqt dekhta hai ke abhi kaun sa section screen par hai
   useEffect(() => {
     const ids = navLinks.map((l) => l.href.slice(1))
 
     const update = () => {
-      const offset = 140 // navbar ki height ke hisaab se
+      const offset = 140
       let current = ids[0]
       for (const id of ids) {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= offset) current = id
       }
-      // Page ke bilkul neeche pahunch jayen to aakhri link (Contact)
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
         current = ids[ids.length - 1]
       }
       setActive('#' + current)
+      setScrolled(window.scrollY > 20)
     }
 
     let ticking = false
@@ -43,37 +46,77 @@ export default function Navbar() {
     }
   }, [])
 
+  // Neela "sliding pill" active link ke peeche: position naap kar set hoti hai
+  useEffect(() => {
+    const measure = () => {
+      const el = linkRefs.current[active]
+      if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    document.fonts?.ready.then(measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [active])
+
   return (
-    <header className="navbar">
-      <div className="container nav-inner">
-        <a href="#home" className="logo">
+    <header className="sticky top-3 z-50 px-3">
+      <div
+        className={`relative mx-auto flex max-w-[1120px] items-center justify-between rounded-full border border-white/10 px-3 py-2 pl-5 backdrop-blur-xl transition-all duration-300 ${
+          scrolled ? 'bg-slate-900/85 shadow-xl shadow-black/40' : 'bg-slate-900/55 shadow-lg shadow-black/20'
+        }`}
+      >
+        <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight text-white">
+          <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm">
+            {site.name.charAt(0)}
+          </span>
           {site.name}
         </a>
+
         <button
-          className="nav-toggle"
+          className="grid size-10 place-items-center gap-1 rounded-full border border-white/15 bg-transparent p-0 lg:hidden"
           aria-label="Toggle menu"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          <span />
-          <span />
-          <span />
+          <span className="block h-0.5 w-5 rounded bg-white" />
+          <span className="block h-0.5 w-5 rounded bg-white" />
+          <span className="block h-0.5 w-5 rounded bg-white" />
         </button>
-        <nav aria-label="Main navigation" className={`nav-links ${open ? 'open' : ''}`}>
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className={active === l.href ? 'active' : ''}
-              aria-current={active === l.href ? 'location' : undefined}
-              onClick={() => {
-                setActive(l.href)
-                setOpen(false)
-              }}
-            >
-              {l.label}
-            </a>
-          ))}
+
+        <nav
+          aria-label="Main navigation"
+          className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full mt-2 flex-col gap-1 rounded-3xl border border-white/10 bg-slate-900/95 p-2 backdrop-blur-xl lg:relative lg:top-auto lg:mt-0 lg:flex lg:flex-row lg:items-center lg:gap-0.5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none`}
+        >
+          {/* sliding highlight (sirf desktop) */}
+          <span
+            aria-hidden="true"
+            className={`absolute inset-y-0 my-auto hidden h-9 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 shadow-[0_0_22px_rgba(59,130,246,0.55)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none lg:block ${
+              pill.ready ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ left: pill.left, width: pill.width }}
+          />
+          {navLinks.map((l) => {
+            const on = active === l.href
+            return (
+              <a
+                key={l.href}
+                ref={(el) => (linkRefs.current[l.href] = el)}
+                href={l.href}
+                aria-current={on ? 'location' : undefined}
+                onClick={() => {
+                  setActive(l.href)
+                  setOpen(false)
+                }}
+                className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 max-lg:rounded-2xl max-lg:py-3 ${
+                  on
+                    ? 'text-white max-lg:bg-blue-500/20 max-lg:shadow-[inset_3px_0_0_#3b82f6]'
+                    : 'text-slate-300 hover:text-white max-lg:hover:bg-white/5'
+                }`}
+              >
+                {l.label}
+              </a>
+            )
+          })}
         </nav>
       </div>
     </header>

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { hero, site } from '../data'
+import HeroScene from './HeroScene'
 
 export default function Hero() {
   const [imgFailed, setImgFailed] = useState(false)
@@ -19,8 +20,9 @@ export default function Hero() {
   }
 
   return (
-    <section id="home" className="hero">
-      <div className="container hero-inner">
+    <section id="home" className="hero relative overflow-hidden">
+      <HeroScene />
+      <div className="container hero-inner relative z-10">
         <div className="hero-text">
           <h1 className="reveal" style={{ '--d': '0.05s' }}>
             {hero.title}

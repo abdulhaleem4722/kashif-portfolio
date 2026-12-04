@@ -1,0 +1,59 @@
+/*
+  Tailwind CSS: sirf theme + utilities load hote hain (preflight/reset nahi),
+  is liye purane App.css ka look bilkul nahi bigarta.
+  Naye components me seedhe className me Tailwind classes likhein.
+*/
+@layer theme, legacy, utilities;
+
+/* Purani CSS 'legacy' layer me: Tailwind classes hamesha is par ghalib rehti hain */
+@import './index.css' layer(legacy);
+@import './App.css' layer(legacy);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --animate-drift: drift 12s ease-in-out infinite alternate;
+  --animate-float-card: float-card 7s ease-in-out infinite;
+  --animate-draw: draw 4s ease-out infinite;
+  --animate-pop: pop 3s ease-in-out infinite;
+  --animate-tick: tick 4.5s ease-out infinite;
+  --animate-glow-ring: glow-ring 2.6s ease-in-out infinite;
+
+  @keyframes drift {
+    from { translate: 0 0; }
+    to { translate: -30px -46px; }
+  }
+  @keyframes float-card {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  @keyframes draw {
+    0% { stroke-dashoffset: 1; }
+    65%, 100% { stroke-dashoffset: 0; }
+  }
+  @keyframes pop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.12); }
+  }
+  @keyframes tick {
+    0% { opacity: 0.15; }
+    25%, 100% { opacity: 1; }
+  }
+  @keyframes glow-ring {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
+    50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
+  }
+}
+
+/*
+  Tailwind ki apni `container` class purani `.container` se takrati hai,
+  is liye purani width yahan wapas (layer ke bahar, taake ye hi jeete).
+*/
+.container {
+  width: min(1140px, 100% - 40px);
+  max-width: none;
+  margin-inline: auto;
+}
+.container.narrow {
+  width: min(820px, 100% - 40px);
+}
