@@ -18,6 +18,7 @@
   --animate-pop: pop 3s ease-in-out infinite;
   --animate-tick: tick 4.5s ease-out infinite;
   --animate-glow-ring: glow-ring 2.6s ease-in-out infinite;
+  --animate-cursor-ripple: cursor-ripple 0.6s ease-out forwards;
 
   @keyframes drift {
     from { translate: 0 0; }
@@ -39,6 +40,10 @@
     0% { opacity: 0.15; }
     25%, 100% { opacity: 1; }
   }
+  @keyframes cursor-ripple {
+    from { scale: 0.2; opacity: 0.8; }
+    to { scale: 1.6; opacity: 0; }
+  }
   @keyframes glow-ring {
     0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
     50% { box-shadow: 0 0 0 8px rgba(59, 130, 246, 0); }
@@ -56,4 +61,17 @@
 }
 .container.narrow {
   width: min(820px, 100% - 40px);
+}
+
+/*
+  Custom cursor: sirf mouse wale device par (JS ye class lagati hai).
+  Type karne wali jagah (input/textarea) par asli cursor rehta hai.
+*/
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+html.custom-cursor input,
+html.custom-cursor textarea {
+  cursor: text !important;
 }

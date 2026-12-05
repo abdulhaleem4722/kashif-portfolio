@@ -9,6 +9,7 @@ import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import WhatsAppButton from './components/WhatsAppButton'
+import CustomCursor from './components/CustomCursor'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <CustomCursor />
     </>
   )
 }
