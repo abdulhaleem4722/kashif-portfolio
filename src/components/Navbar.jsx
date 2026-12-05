@@ -1,10 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { navLinks, site } from '../data'
+import { Link, useLocation } from 'react-router-dom'
+import { navLinks as baseLinks, site } from '../data'
 import ThemeToggle from './ThemeToggle'
 
+// Blog ka link Contact se pehle
+const navLinks = [
+  ...baseLinks.filter((l) => l.href !== '#contact'),
+  { label: 'Blog', href: '/blog' },
+  ...baseLinks.filter((l) => l.href === '#contact'),
+]
+
 export default function Navbar() {
+  const { pathname } = useLocation()
+  const onHome = pathname === '/'
+  const onBlog = pathname === '/blog' || pathname.startsWith('/blog/')
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState(navLinks[0].href)
+  const [homeActive, setActive] = useState('#home')
+  const active = onBlog ? '/blog' : onHome ? homeActive : ''
   const [scrolled, setScrolled] = useState(false)
   const [imgFailed, setImgFailed] = useState(false)
   const [pill, setPill] = useState({ left: 0, width: 0, ready: false })
@@ -12,7 +24,16 @@ export default function Navbar() {
 
   // Scroll karte waqt dekhta hai ke abhi kaun sa section screen par hai
   useEffect(() => {
-    const ids = navLinks.map((l) => l.href.slice(1))
+    if (!onHome) {
+      const f = requestAnimationFrame(() => setScrolled(window.scrollY > 20))
+      const onS = () => setScrolled(window.scrollY > 20)
+      window.addEventListener('scroll', onS, { passive: true })
+      return () => {
+        cancelAnimationFrame(f)
+        window.removeEventListener('scroll', onS)
+      }
+    }
+    const ids = navLinks.filter((l) => l.href.startsWith('#')).map((l) => l.href.slice(1))
 
     const update = () => {
       const offset = 140
@@ -22,7 +43,7 @@ export default function Navbar() {
         if (el && el.getBoundingClientRect().top <= offset) current = id
       }
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        current = ids[ids.length - 1]
+        current = 'contact'
       }
       setActive('#' + current)
       setScrolled(window.scrollY > 20)
@@ -46,7 +67,7 @@ export default function Navbar() {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
     }
-  }, [])
+  }, [onHome])
 
   // Neela "sliding pill" active link ke peeche: position naap kar set hoti hai
   useEffect(() => {
@@ -55,6 +76,7 @@ export default function Navbar() {
       if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth, ready: true })
     }
     measure()
+    if (!active) setPill((p) => ({ ...p, ready: false }))
     window.addEventListener('resize', measure)
     document.fonts?.ready.then(measure)
     return () => window.removeEventListener('resize', measure)
@@ -69,7 +91,7 @@ export default function Navbar() {
             : 'bg-[var(--nav-bg)] shadow-[0_6px_20px_var(--nav-shadow)]'
         }`}
       >
-        <a href="#home" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[color:var(--strong)]">
+        <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight text-[color:var(--strong)]">
           {/* Logo: hero wali hi photo (face par zoom). Photo na mile to naam ka pehla harf */}
           <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 text-sm ring-2 ring-blue-500/70">
             {imgFailed ? (
@@ -86,7 +108,7 @@ export default function Navbar() {
             )}
           </span>
           {site.name}
-        </a>
+        </Link>
 
         <div className="order-3 flex items-center gap-2">
           <button
@@ -116,24 +138,35 @@ export default function Navbar() {
           />
           {navLinks.map((l) => {
             const on = active === l.href
-            return (
-              <a
-                key={l.href}
-                ref={(el) => (linkRefs.current[l.href] = el)}
-                href={l.href}
-                aria-current={on ? 'location' : undefined}
-                onClick={() => {
-                  setActive(l.href)
-                  setOpen(false)
-                }}
-                className={`relative z-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors duration-300 max-lg:rounded-2xl max-lg:py-3 ${
-                  on
-                    ? 'text-white max-lg:bg-blue-500/20 max-lg:text-[color:var(--strong)] max-lg:shadow-[inset_3px_0_0_#3b82f6]'
-                    : 'text-[color:var(--nav-text)] hover:text-[color:var(--strong)] max-lg:hover:bg-[var(--nav-hover)]'
-                }`}
-              >
+            const cls = `relative z-10 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 max-lg:rounded-2xl max-lg:py-3 ${
+              on
+                ? 'text-white max-lg:bg-blue-500/20 max-lg:text-[color:var(--strong)] max-lg:shadow-[inset_3px_0_0_#3b82f6]'
+                : 'text-[color:var(--nav-text)] hover:text-[color:var(--strong)] max-lg:hover:bg-[var(--nav-hover)]'
+            }`
+            const common = {
+              ref: (el) => (linkRefs.current[l.href] = el),
+              'aria-current': on ? (l.href.startsWith('/') ? 'page' : 'location') : undefined,
+              className: cls,
+              onClick: () => {
+                if (onHome && l.href.startsWith('#')) setActive(l.href)
+                setOpen(false)
+              },
+            }
+            if (l.href.startsWith('/')) {
+              return (
+                <Link key={l.href} to={l.href} {...common}>
+                  {l.label}
+                </Link>
+              )
+            }
+            return onHome ? (
+              <a key={l.href} href={l.href} {...common}>
                 {l.label}
               </a>
+            ) : (
+              <Link key={l.href} to={{ pathname: '/', hash: l.href }} {...common}>
+                {l.label}
+              </Link>
             )
           })}
         </nav>

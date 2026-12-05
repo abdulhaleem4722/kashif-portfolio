@@ -1,13 +1,20 @@
 :root {
-  --bg: #0f172a;
-  --bg-alt: #0b1222;
-  --card: #1e293b;
-  --card-border: #2b3a55;
-  --text: #e2e8f0;
-  --muted: #94a3b8;
-  --accent: #3b82f6;
-  --accent-2: #6366f1;
+  /* ---- Client ke brand colors ---- */
+  --primary: #0b1f3a; /* dark navy: headings, footer */
+  --secondary: #2563eb; /* blue: buttons, links, accents */
+  --bg: #ffffff; /* page background */
+  --bg-alt: #f1f5f9; /* light section background */
+
+  /* ---- Derived (in se ghira hua) ---- */
+  --secondary-dark: #1d4ed8;
+  --text: #0b1f3a;
+  --muted: #475569;
+  --card: #ffffff;
+  --border: #e2e8f0;
   --radius: 14px;
+  --shadow: 0 4px 18px rgba(11, 31, 58, 0.07);
+  --shadow-hover: 0 10px 28px rgba(11, 31, 58, 0.13);
+
   font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -27,6 +34,7 @@ html {
 body {
   margin: 0;
   background: var(--bg);
+  color: var(--text);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }

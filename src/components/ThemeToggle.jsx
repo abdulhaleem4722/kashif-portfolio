@@ -1,9 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { KEY } from './theme'
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
+  const [theme, setTheme] = useState('dark')
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme || 'dark')
+  }, [])
   const isLight = theme === 'light'
 
   const toggle = () => {
