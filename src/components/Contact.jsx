@@ -4,15 +4,46 @@ import { site } from '../data'
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
+
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  // Backend nahi hai, isliye submit par email app khulti hai.
-  // Baad mein Formspree / EmailJS laga sakte hain.
-  const onSubmit = (e) => {
+  // Web3Forms key ho to message seedha email par aata hai; key na ho to purani tarah email app khulti hai.
+  const onSubmit = async (e) => {
     e.preventDefault()
-    const subject = encodeURIComponent(`SEO inquiry from ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} (${form.email})`)
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`
+    const subject = `SEO inquiry from ${form.name}`
+
+    if (!site.formKey) {
+      const body = `${form.message}\n\nFrom: ${form.name} (${form.email})`
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: site.formKey,
+          subject,
+          from_name: 'Website contact form',
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          botcheck: e.target.botcheck.checked,
+        }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setStatus('sent')
+        setForm({ name: '', email: '', message: '' })
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   const info = [
@@ -56,9 +87,19 @@ export default function Contact() {
               Message
               <textarea name="message" rows="5" value={form.message} onChange={update} required />
             </label>
-            <button type="submit" className="btn btn-primary">
-              Send Message
+            {/* Spam bots ke liye chhupa hua box (insan ise nahi dekhte) */}
+            <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" />
+            <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send Message'}
             </button>
+            <p role="status" aria-live="polite" className="mt-3 min-h-6 text-center text-[0.92rem]">
+              {status === 'sent' && <span className="text-emerald-400">Thank you! Your message has been sent. I will reply soon.</span>}
+              {status === 'error' && (
+                <span className="text-red-400">
+                  Sorry, something went wrong. Please email me at <a href={`mailto:${site.email}`}>{site.email}</a> or message me on WhatsApp.
+                </span>
+              )}
+            </p>
           </form>
         </div>
       </div>

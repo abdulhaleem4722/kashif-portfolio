@@ -26,6 +26,7 @@ export const site = {
   phone: '',
   location: '',
   photo: '',
+  formKey: '',
   ...siteJson,
 }
 

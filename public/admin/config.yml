@@ -60,6 +60,11 @@ collections:
       widget: image
       required: false
       hint: Used in the banner and the navbar logo. A square photo works best.
+    - label: Contact form key (Web3Forms)
+      name: formKey
+      widget: string
+      required: false
+      hint: web3forms.com se mili Access Key. Isse Contact form ke messages email par aate hain. Khali ho to email app khulti hai.
 - name: home
   label: 2. Home Banner
   files:
