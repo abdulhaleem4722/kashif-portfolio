@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "name": "Jason Reynolds",
+      "photo": "/clients/jason-reynolds.jpg",
+      "role": "Digital Growth Lead",
+      "text": "Great experience! He handled everything from technical SEO fixes to content optimization seamlessly. Our website runs smoother and ranks much better on Google now. Highly recommended for anyone looking to grow their blog or business."
+    },
+    {
+      "name": "Emily Carter",
+      "photo": "/clients/emily-carter.jpg",
+      "role": "Content & Marketing Manager",
+      "text": "He truly understands the fast-moving AI space. From optimizing tool comparison pages to structuring content around practical AI workflows, he helped us capture high-intent organic search traffic consistently."
+    },
+    {
+      "name": "Zain Ahmed",
+      "photo": "/clients/zain-ahmed.jpg",
+      "role": "Founder & Blogger",
+      "text": "Fantastic SEO specialist for travel & tourism! Boosted our organic rankings for regional destinations, attractions, and visitor guides."
+    }
+  ]
+}

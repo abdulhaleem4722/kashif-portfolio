@@ -1,0 +1,170 @@
+{
+  "intro": "I use different tools depending on each project. These are the ones I rely on most often.",
+  "categories": {
+    "google": "#4285f4",
+    "allinone": "#f97316",
+    "keyword": "#14b8a6",
+    "technical": "#8b5cf6",
+    "speed": "#22c55e",
+    "content": "#ec4899",
+    "wordpress": "#0ea5e9",
+    "backlinks": "#eab308",
+    "local": "#ef4444",
+    "reporting": "#6366f1",
+    "bing": "#0891b2"
+  },
+  "items": [
+    {
+      "name": "Search Console",
+      "cat": "google"
+    },
+    {
+      "name": "Google Analytics (GA4)",
+      "cat": "google"
+    },
+    {
+      "name": "Keyword Planner",
+      "cat": "google"
+    },
+    {
+      "name": "Google Trends",
+      "cat": "google"
+    },
+    {
+      "name": "Tag Manager",
+      "cat": "google"
+    },
+    {
+      "name": "Business Profile",
+      "cat": "google"
+    },
+    {
+      "name": "Semrush",
+      "cat": "allinone"
+    },
+    {
+      "name": "Ahrefs",
+      "cat": "allinone"
+    },
+    {
+      "name": "Moz Pro",
+      "cat": "allinone"
+    },
+    {
+      "name": "SE Ranking",
+      "cat": "allinone"
+    },
+    {
+      "name": "Ubersuggest",
+      "cat": "allinone"
+    },
+    {
+      "name": "Serpstat",
+      "cat": "allinone"
+    },
+    {
+      "name": "KWFinder",
+      "cat": "keyword"
+    },
+    {
+      "name": "AnswerThePublic",
+      "cat": "keyword"
+    },
+    {
+      "name": "Keywords Everywhere",
+      "cat": "keyword"
+    },
+    {
+      "name": "AlsoAsked",
+      "cat": "keyword"
+    },
+    {
+      "name": "Screaming Frog",
+      "cat": "technical"
+    },
+    {
+      "name": "Sitebulb",
+      "cat": "technical"
+    },
+    {
+      "name": "PageSpeed Insights",
+      "cat": "speed"
+    },
+    {
+      "name": "Lighthouse",
+      "cat": "speed"
+    },
+    {
+      "name": "GTmetrix",
+      "cat": "speed"
+    },
+    {
+      "name": "WebPageTest",
+      "cat": "speed"
+    },
+    {
+      "name": "Surfer SEO",
+      "cat": "content"
+    },
+    {
+      "name": "Clearscope",
+      "cat": "content"
+    },
+    {
+      "name": "Frase",
+      "cat": "content"
+    },
+    {
+      "name": "Yoast SEO",
+      "cat": "wordpress"
+    },
+    {
+      "name": "Rank Math",
+      "cat": "wordpress"
+    },
+    {
+      "name": "All in One SEO",
+      "cat": "wordpress"
+    },
+    {
+      "name": "Majestic",
+      "cat": "backlinks"
+    },
+    {
+      "name": "Hunter.io",
+      "cat": "backlinks"
+    },
+    {
+      "name": "BuzzStream",
+      "cat": "backlinks"
+    },
+    {
+      "name": "Pitchbox",
+      "cat": "backlinks"
+    },
+    {
+      "name": "BrightLocal",
+      "cat": "local"
+    },
+    {
+      "name": "Whitespark",
+      "cat": "local"
+    },
+    {
+      "name": "Looker Studio",
+      "cat": "reporting"
+    },
+    {
+      "name": "Google Sheets",
+      "cat": "reporting"
+    },
+    {
+      "name": "Excel",
+      "cat": "reporting"
+    },
+    {
+      "name": "Bing Webmaster Tools",
+      "cat": "bing"
+    }
+  ]
+}

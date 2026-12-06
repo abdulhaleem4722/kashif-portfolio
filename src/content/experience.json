@@ -1,0 +1,45 @@
+{
+  "title": "My SEO Journey",
+  "intro": "Where I have worked, what I have worked on, and how my SEO experience has grown.",
+  "stats": [],
+  "items": [
+    {
+      "label": "Current",
+      "period": "",
+      "title": "Freelance SEO Specialist",
+      "place": "Self-Employed",
+      "text": "Providing keyword research, on-page SEO, technical SEO, content optimization, local SEO, and SEO audits for businesses and websites.",
+      "tags": [
+        "Keyword Research",
+        "Technical SEO",
+        "Content SEO",
+        "Local SEO"
+      ]
+    },
+    {
+      "label": "Client Work",
+      "period": "",
+      "title": "SEO for International Websites",
+      "place": "Futurepedia.io (AI) and TourTexas.com (Travel & Tourism)",
+      "text": "Worked on SEO for foreign client websites in the AI tools and travel & tourism industries.",
+      "tags": [
+        "International SEO",
+        "AI Platform",
+        "Travel & Tourism"
+      ]
+    },
+    {
+      "label": "Personal Project",
+      "period": "",
+      "title": "Nexascopes.com",
+      "place": "SEO & Blogging",
+      "text": "Building organic search visibility for my own blog through keyword research, content optimization, technical improvements, and WordPress management.",
+      "tags": [
+        "WordPress",
+        "Content Optimization",
+        "On-Page SEO"
+      ]
+    }
+  ],
+  "certifications": []
+}

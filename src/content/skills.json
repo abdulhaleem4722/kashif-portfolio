@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "icon": "search",
+      "title": "Keyword Research",
+      "points": [
+        "Finding what users search for",
+        "Understanding search intent (informational, commercial, transactional, navigational)",
+        "Finding long-tail and low-competition keywords",
+        "Competitor keyword analysis"
+      ]
+    },
+    {
+      "icon": "file",
+      "title": "On-Page SEO",
+      "points": [
+        "Writing title tags and meta descriptions",
+        "Structuring headings (H1, H2, H3) properly",
+        "URL structure, internal linking, and image alt text",
+        "Optimizing content for search intent"
+      ]
+    },
+    {
+      "icon": "code",
+      "title": "Technical SEO",
+      "points": [
+        "Fixing crawling and indexing issues",
+        "Improving site speed and Core Web Vitals (LCP, INP, CLS)",
+        "Mobile-friendly design",
+        "XML sitemaps, robots.txt, canonical tags, and redirects",
+        "Schema markup (structured data)"
+      ]
+    },
+    {
+      "icon": "link",
+      "title": "Off-Page SEO",
+      "points": [
+        "Building quality backlinks",
+        "Guest posting and digital PR",
+        "Writing outreach emails",
+        "Identifying and avoiding spam links"
+      ]
+    },
+    {
+      "icon": "pen",
+      "title": "Content",
+      "points": [
+        "Content strategy and topic clusters",
+        "Writing clear, helpful content",
+        "Updating older content",
+        "Following E-E-A-T (Experience, Expertise, Authoritativeness, Trust)"
+      ]
+    },
+    {
+      "icon": "pin",
+      "title": "Local & E-commerce SEO",
+      "points": [
+        "Optimizing Google Business Profile",
+        "Reviews and local citations",
+        "Optimizing product and category pages"
+      ]
+    },
+    {
+      "icon": "chart",
+      "title": "Analytics & Reporting",
+      "points": [
+        "Tracking traffic, rankings, and conversions",
+        "Creating client reports"
+      ]
+    },
+    {
+      "icon": "layers",
+      "title": "Additional Skills",
+      "points": [
+        "Basic HTML, CSS, and WordPress",
+        "Optimizing for AI search (Google AI Overviews, ChatGPT)",
+        "Staying up to date with Google algorithm updates",
+        "Communication and client handling"
+      ]
+    }
+  ]
+}

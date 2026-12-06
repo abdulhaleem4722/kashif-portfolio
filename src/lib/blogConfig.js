@@ -1,7 +1,7 @@
 // Blog ki settings. Is file me koi browser-only cheez nahi hai, taake build script bhi ise use kar sake.
 
 // Domain milne ke baad sirf yehi ek line badalni hai (sitemap, canonical, share links sab isi se bante hain)
-export const SITE_URL = 'https://kashif-portfolio-orpin.vercel.app'
+export const SITE_URL = 'https://kashifseoexpert.com'
 
 export const BLOG_TITLE = 'SEO Tips, Guides & Digital Marketing Insights'
 export const BLOG_INTRO =

@@ -1,0 +1,32 @@
+{
+  "items": [
+    {
+      "q": "What SEO services do you offer?",
+      "a": "I offer keyword research, on-page SEO, technical SEO, content optimization, local SEO, link building, and SEO audits to help improve website visibility."
+    },
+    {
+      "q": "How do you start an SEO project?",
+      "a": "I start by understanding your business goals and reviewing your website. Then I identify SEO opportunities and create a practical plan based on your needs."
+    },
+    {
+      "q": "How long does SEO take to show results?",
+      "a": "SEO usually takes several months to show meaningful results. The timeline depends on your website, competition, current SEO condition, and consistency of implementation."
+    },
+    {
+      "q": "Do you guarantee first-page Google rankings?",
+      "a": "No one can guarantee specific Google rankings. I focus on ethical SEO practices, quality optimization, and long-term organic growth."
+    },
+    {
+      "q": "Do you work with international clients?",
+      "a": "Yes, I work with businesses and websites targeting international markets, including the USA, UK, Canada, and other countries."
+    },
+    {
+      "q": "How do you measure SEO performance?",
+      "a": "I monitor key metrics such as organic clicks, impressions, keyword visibility, and website performance using tools like Google Search Console and Google Analytics."
+    },
+    {
+      "q": "How much do your SEO services cost?",
+      "a": "Pricing depends on your website’s needs, project scope, and competition. Contact me with your requirements for a tailored quote."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "intro": "SEO projects I have worked on, from my own blog to international client websites.",
+  "projects": [
+    {
+      "icon": "📝",
+      "title": "Nexascopes.com",
+      "text": "My personal blogging website where I work on SEO, keyword research, content optimization, and technical improvements to build organic search visibility.",
+      "bullets": [
+        "Keyword Research",
+        "On-Page SEO",
+        "Content Optimization",
+        "Technical SEO",
+        "WordPress Website Management"
+      ],
+      "tags": [
+        "Personal Project",
+        "SEO & Blogging"
+      ],
+      "link": "https://nexascopes.com"
+    },
+    {
+      "icon": "🤖",
+      "title": "Futurepedia.io",
+      "text": "SEO work for an AI-focused platform that helps users discover AI tools, explore workflows, and learn about practical AI applications.",
+      "bullets": [],
+      "tags": [
+        "Foreign Client Project",
+        "AI Platform"
+      ],
+      "link": "https://www.futurepedia.io/"
+    },
+    {
+      "icon": "🧭",
+      "title": "TourTexas.com",
+      "text": "SEO work for a Texas travel and tourism website featuring destinations, attractions, travel guides, and visitor information.",
+      "bullets": [],
+      "tags": [
+        "Foreign Client Project",
+        "Travel & Tourism"
+      ],
+      "link": "https://www.tourtexas.com/"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "label": "CASE STUDIES",
+  "title": "Real Projects, Real SEO Work",
+  "intro": "A closer look at the projects I have worked on and the SEO work behind them.",
+  "items": [
+    {
+      "title": "Futurepedia.io",
+      "tags": [
+        "Foreign Client",
+        "AI Platform"
+      ],
+      "summary": "SEO work for an AI-focused platform that helps users discover AI tools, explore workflows, and learn about practical AI applications.",
+      "image": "/case-studies/futurepedia.webp",
+      "stats": [],
+      "challenge": "",
+      "work": [],
+      "result": "",
+      "link": "https://www.futurepedia.io/"
+    },
+    {
+      "title": "TourTexas.com",
+      "tags": [
+        "Foreign Client",
+        "Travel & Tourism"
+      ],
+      "summary": "SEO work for a Texas travel and tourism website featuring destinations, attractions, travel guides, and visitor information.",
+      "image": "/case-studies/tourtexas.webp",
+      "stats": [],
+      "challenge": "",
+      "work": [],
+      "result": "",
+      "link": "https://www.tourtexas.com/"
+    },
+    {
+      "title": "Nexascopes.com",
+      "tags": [
+        "Personal Project",
+        "SEO & Blogging",
+        "WordPress"
+      ],
+      "summary": "My personal blogging website where I work on SEO, keyword research, content optimization, and technical improvements to build organic search visibility.",
+      "image": "/case-studies/nexascopes.webp",
+      "stats": [],
+      "challenge": "",
+      "work": [
+        "Keyword Research",
+        "On-Page SEO",
+        "Content Optimization",
+        "Technical SEO",
+        "WordPress Website Management"
+      ],
+      "result": "",
+      "link": "https://nexascopes.com"
+    }
+  ]
+}

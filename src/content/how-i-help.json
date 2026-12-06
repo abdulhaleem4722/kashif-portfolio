@@ -1,0 +1,139 @@
+{
+  "title": "How I Help Businesses Grow Through SEO",
+  "intro": "I help businesses improve their online visibility through practical SEO strategies. From keyword research and on-page optimization to technical SEO and link building, I focus on helping websites reach the right audience and build sustainable organic growth.",
+  "items": [
+    {
+      "title": "Keyword Research",
+      "icon": "search",
+      "text": "I find relevant keywords based on search intent, competition, and business goals to help websites target the right audience.",
+      "points": [
+        "Understanding what your customers search for",
+        "Mapping search intent to the right pages",
+        "Finding long-tail, low-competition keywords",
+        "Competitor keyword analysis"
+      ],
+      "tools": [
+        "Semrush",
+        "Ahrefs",
+        "Keyword Planner",
+        "AlsoAsked"
+      ]
+    },
+    {
+      "title": "On-Page SEO",
+      "icon": "file",
+      "text": "I optimize title tags, meta descriptions, headings, content structure, and internal links to improve relevance and user experience.",
+      "points": [
+        "Title tags and meta descriptions",
+        "Proper heading structure (H1, H2, H3)",
+        "URL structure, internal linking, and image alt text",
+        "Optimizing content for search intent"
+      ],
+      "tools": [
+        "Yoast SEO",
+        "Rank Math",
+        "Surfer SEO",
+        "Search Console"
+      ]
+    },
+    {
+      "title": "Technical SEO",
+      "icon": "code",
+      "text": "I help identify and fix technical issues related to crawling, indexing, website speed, mobile responsiveness, and site structure.",
+      "points": [
+        "Fixing crawling and indexing issues",
+        "Site speed and Core Web Vitals (LCP, INP, CLS)",
+        "XML sitemaps, robots.txt, canonicals, and redirects",
+        "Schema markup (structured data)"
+      ],
+      "tools": [
+        "Screaming Frog",
+        "Sitebulb",
+        "PageSpeed Insights",
+        "Lighthouse"
+      ]
+    },
+    {
+      "title": "Off-Page SEO & Link Building",
+      "icon": "link",
+      "text": "I work on relevant link-building strategies to help websites strengthen their authority and improve search visibility.",
+      "points": [
+        "Building quality backlinks",
+        "Guest posting and digital PR",
+        "Outreach emails that get replies",
+        "Identifying and avoiding spam links"
+      ],
+      "tools": [
+        "Majestic",
+        "Hunter.io",
+        "BuzzStream",
+        "Pitchbox"
+      ]
+    },
+    {
+      "title": "Content SEO",
+      "icon": "pen",
+      "text": "I optimize website content around relevant keywords and search intent, making it useful, clear, and search-friendly.",
+      "points": [
+        "Content strategy and topic clusters",
+        "Clear, helpful, search-friendly writing",
+        "Updating older content",
+        "Following E-E-A-T principles"
+      ],
+      "tools": [
+        "Surfer SEO",
+        "Clearscope",
+        "Frase",
+        "Google Trends"
+      ]
+    },
+    {
+      "title": "Local SEO",
+      "icon": "pin",
+      "text": "I help local businesses improve their visibility in local search results through Google Business Profile optimization and local SEO strategies.",
+      "points": [
+        "Optimizing your Google Business Profile",
+        "Reviews and local citations",
+        "Local keyword targeting"
+      ],
+      "tools": [
+        "Business Profile",
+        "BrightLocal",
+        "Whitespark"
+      ]
+    },
+    {
+      "title": "SEO Audit",
+      "icon": "clipboard",
+      "text": "I analyze websites to identify SEO issues and opportunities, then provide a practical action plan for improvement.",
+      "points": [
+        "Finding SEO issues and opportunities",
+        "A practical, prioritized action plan",
+        "Tracking traffic, rankings, and conversions",
+        "Clear client reports"
+      ],
+      "tools": [
+        "Screaming Frog",
+        "Search Console",
+        "Google Analytics (GA4)",
+        "Looker Studio"
+      ]
+    },
+    {
+      "title": "WordPress Website Development",
+      "icon": "monitor",
+      "text": "I build clean, responsive WordPress websites designed to provide a good user experience and support SEO best practices.",
+      "points": [
+        "Clean, responsive WordPress websites",
+        "A good user experience",
+        "Built to support SEO best practices",
+        "Basic HTML and CSS customization"
+      ],
+      "tools": [
+        "Yoast SEO",
+        "Rank Math",
+        "All in One SEO"
+      ]
+    }
+  ]
+}

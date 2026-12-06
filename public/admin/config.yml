@@ -1,0 +1,659 @@
+# ADMIN PANEL CONFIG (Sveltia CMS)
+# Website ka text/images yahan ke fields se badalte hain; save karne par change
+# GitHub me commit hota hai aur Vercel site ko khud dobara deploy kar deta hai.
+# Admin page: https://<site>/admin/
+backend:
+  name: github
+  repo: abdulhaleem4722/kashif-portfolio
+  branch: main
+site_url: https://kashifseoexpert.com
+display_url: https://kashifseoexpert.com
+publish_mode: simple
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      max_file_size: 8388608
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 1800
+          height: 1800
+        svg:
+          optimize: true
+collections:
+- name: site
+  label: 1. Site & Contact
+  media_folder: /public/uploads
+  public_folder: /uploads
+  files:
+  - name: site
+    label: Site details
+    file: src/content/site.json
+    fields:
+    - label: Name
+      name: name
+      widget: string
+      required: true
+    - label: Job title
+      name: role
+      widget: string
+      required: true
+    - label: Email
+      name: email
+      widget: string
+      required: false
+      hint: Shown in Contact section and footer
+    - label: Phone / WhatsApp
+      name: phone
+      widget: string
+      required: false
+      hint: International format, e.g. +92 314 7553491. The WhatsApp button uses this number.
+    - label: Address
+      name: location
+      widget: text
+      required: false
+    - label: Profile photo
+      name: photo
+      widget: image
+      required: false
+      hint: Used in the banner and the navbar logo. A square photo works best.
+- name: home
+  label: 2. Home Banner
+  files:
+  - name: hero
+    label: Banner text
+    file: src/content/hero.json
+    fields:
+    - label: Main heading
+      name: title
+      widget: string
+      required: true
+    - label: Tagline
+      name: subtitle
+      widget: string
+      required: false
+    - label: Paragraph
+      name: text
+      widget: text
+      required: false
+    - label: Small badges under the photo
+      name: badges
+      widget: list
+      required: false
+      label_singular: Badge
+      field:
+        label: Badge
+        widget: string
+      hint: e.g. SEO Expert
+- name: how
+  label: 3. How I Help (Services)
+  files:
+  - name: how
+    label: Services
+    file: src/content/how-i-help.json
+    fields:
+    - label: Section heading
+      name: title
+      widget: string
+      required: false
+    - label: Intro paragraph
+      name: intro
+      widget: text
+      required: false
+    - label: Services
+      name: items
+      widget: list
+      required: false
+      label_singular: Service
+      collapsed: true
+      fields:
+      - label: Service name
+        name: title
+        widget: string
+        required: true
+      - label: Icon
+        name: icon
+        widget: select
+        options: &id001
+        - label: Search (magnifier)
+          value: search
+        - label: Document
+          value: file
+        - label: Code
+          value: code
+        - label: Link
+          value: link
+        - label: Pen (writing)
+          value: pen
+        - label: Location pin
+          value: pin
+        - label: Clipboard
+          value: clipboard
+        - label: Monitor
+          value: monitor
+        - label: Chart
+          value: chart
+        - label: Layers
+          value: layers
+        default: search
+        required: false
+      - label: Short description
+        name: text
+        widget: text
+        required: false
+      - label: Check-list points
+        name: points
+        widget: list
+        required: false
+        label_singular: Point
+        field:
+          label: Point
+          widget: string
+      - label: Tools I use (side box)
+        name: tools
+        widget: list
+        required: false
+        label_singular: Tool
+        field:
+          label: Tool
+          widget: string
+      summary: '{{fields.title}}'
+- name: skills
+  label: 4. Skills & Tools
+  files:
+  - name: skills
+    label: Skill cards
+    file: src/content/skills.json
+    fields:
+    - label: Skill cards
+      name: items
+      widget: list
+      required: false
+      label_singular: Skill
+      collapsed: true
+      fields:
+      - label: Skill name
+        name: title
+        widget: string
+        required: true
+      - label: Icon
+        name: icon
+        widget: select
+        options: *id001
+        default: search
+        required: false
+      - label: Points
+        name: points
+        widget: list
+        required: false
+        label_singular: Point
+        field:
+          label: Point
+          widget: string
+      summary: '{{fields.title}}'
+  - name: tools
+    label: Tools strip
+    file: src/content/tools.json
+    fields:
+    - label: Intro text
+      name: intro
+      widget: text
+      required: false
+    - label: Tool category colors
+      name: categories
+      widget: object
+      collapsed: true
+      required: false
+      hint: Colour of the small badge for each category
+      fields:
+      - label: Google tools
+        name: google
+        widget: color
+        required: false
+      - label: All-in-one SEO tools
+        name: allinone
+        widget: color
+        required: false
+      - label: Keyword tools
+        name: keyword
+        widget: color
+        required: false
+      - label: Technical SEO tools
+        name: technical
+        widget: color
+        required: false
+      - label: Speed tools
+        name: speed
+        widget: color
+        required: false
+      - label: Content tools
+        name: content
+        widget: color
+        required: false
+      - label: WordPress plugins
+        name: wordpress
+        widget: color
+        required: false
+      - label: Backlink tools
+        name: backlinks
+        widget: color
+        required: false
+      - label: Local SEO tools
+        name: local
+        widget: color
+        required: false
+      - label: Reporting tools
+        name: reporting
+        widget: color
+        required: false
+      - label: Bing
+        name: bing
+        widget: color
+        required: false
+    - label: Tools
+      name: items
+      widget: list
+      required: false
+      label_singular: Tool
+      collapsed: true
+      fields:
+      - label: Tool name
+        name: name
+        widget: string
+        required: true
+      - label: Category
+        name: cat
+        widget: select
+        options:
+        - label: Google tools
+          value: google
+        - label: All-in-one SEO tools
+          value: allinone
+        - label: Keyword tools
+          value: keyword
+        - label: Technical SEO tools
+          value: technical
+        - label: Speed tools
+          value: speed
+        - label: Content tools
+          value: content
+        - label: WordPress plugins
+          value: wordpress
+        - label: Backlink tools
+          value: backlinks
+        - label: Local SEO tools
+          value: local
+        - label: Reporting tools
+          value: reporting
+        - label: Bing
+          value: bing
+        default: google
+        required: false
+      summary: '{{fields.name}}'
+- name: cases
+  label: 5. Case Studies
+  media_folder: /public/case-studies
+  public_folder: /case-studies
+  files:
+  - name: cases
+    label: Case studies
+    file: src/content/case-studies.json
+    fields:
+    - label: Small label
+      name: label
+      widget: string
+      required: false
+      hint: e.g. CASE STUDIES
+    - label: Section heading
+      name: title
+      widget: string
+      required: false
+    - label: Intro text
+      name: intro
+      widget: text
+      required: false
+    - label: Projects
+      name: items
+      widget: list
+      required: false
+      label_singular: Project
+      collapsed: true
+      fields:
+      - label: Project / website name
+        name: title
+        widget: string
+        required: true
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        label_singular: Tag
+        field:
+          label: Tag
+          widget: string
+      - label: Short summary
+        name: summary
+        widget: text
+        required: false
+      - label: Website screenshot
+        name: image
+        widget: image
+        required: false
+        hint: Leave empty to show a simple browser-frame design instead.
+      - label: Result numbers
+        name: stats
+        widget: list
+        required: false
+        label_singular: Number
+        collapsed: true
+        fields:
+        - label: Value
+          name: value
+          widget: string
+          required: true
+          hint: e.g. +45% (only real numbers)
+        - label: Label
+          name: label
+          widget: string
+          required: true
+          hint: e.g. Organic clicks
+        summary: '{{fields.value}} {{fields.label}}'
+        hint: Leave empty if you have no real numbers. Nothing is shown then.
+      - label: Challenge
+        name: challenge
+        widget: text
+        required: false
+        hint: What was the problem before the work started? (optional)
+      - label: SEO work done
+        name: work
+        widget: list
+        required: false
+        label_singular: Task
+        field:
+          label: Task
+          widget: string
+        hint: Leave empty to hide
+      - label: Result
+        name: result
+        widget: text
+        required: false
+        hint: The real outcome, with the time period (optional)
+      - label: Website link
+        name: link
+        widget: string
+        required: false
+        hint: e.g. https://www.example.com/
+      summary: '{{fields.title}}'
+- name: work
+  label: 6. My Work (project cards)
+  files:
+  - name: work
+    label: Projects
+    file: src/content/work.json
+    fields:
+    - label: Intro text
+      name: intro
+      widget: text
+      required: false
+    - label: Projects
+      name: projects
+      widget: list
+      required: false
+      label_singular: Project
+      collapsed: true
+      fields:
+      - label: Project name
+        name: title
+        widget: string
+        required: true
+      - label: Emoji icon
+        name: icon
+        widget: string
+        required: false
+        hint: e.g. 📝 🤖 🧭
+      - label: Description
+        name: text
+        widget: text
+        required: false
+      - label: SEO work list
+        name: bullets
+        widget: list
+        required: false
+        label_singular: Task
+        field:
+          label: Task
+          widget: string
+        hint: Leave empty to hide the "SEO Work" part
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        label_singular: Tag
+        field:
+          label: Tag
+          widget: string
+      - label: '"View Website" link'
+        name: link
+        widget: string
+        required: false
+      summary: '{{fields.title}}'
+- name: exp
+  label: 7. Experience / Journey
+  files:
+  - name: experience
+    label: Experience
+    file: src/content/experience.json
+    fields:
+    - label: Section heading
+      name: title
+      widget: string
+      required: false
+    - label: Intro text
+      name: intro
+      widget: text
+      required: false
+    - label: Numbers strip
+      name: stats
+      widget: list
+      required: false
+      label_singular: Number
+      collapsed: true
+      fields:
+      - label: Value
+        name: value
+        widget: string
+        required: true
+        hint: e.g. 3+
+      - label: Label
+        name: label
+        widget: string
+        required: true
+        hint: e.g. Years of experience
+      summary: '{{fields.value}} {{fields.label}}'
+      hint: Leave empty to hide the strip. Only write real numbers.
+    - label: Timeline items
+      name: items
+      widget: list
+      required: false
+      label_singular: Item
+      collapsed: true
+      fields:
+      - label: Small label
+        name: label
+        widget: string
+        required: false
+        hint: e.g. Current, Client Work
+      - label: Dates
+        name: period
+        widget: string
+        required: false
+        hint: e.g. 2024 – Present (optional)
+      - label: Title
+        name: title
+        widget: string
+        required: true
+      - label: Company / place
+        name: place
+        widget: string
+        required: false
+      - label: Description
+        name: text
+        widget: text
+        required: false
+      - label: Tags
+        name: tags
+        widget: list
+        required: false
+        label_singular: Tag
+        field:
+          label: Tag
+          widget: string
+      summary: '{{fields.title}}'
+    - label: Certifications & learning
+      name: certifications
+      widget: list
+      required: false
+      label_singular: Certificate
+      field:
+        label: Certificate
+        widget: string
+      hint: Only real certificates. Leave empty to hide this part.
+- name: reviews
+  label: 8. Testimonials
+  media_folder: /public/clients
+  public_folder: /clients
+  files:
+  - name: testimonials
+    label: Client reviews
+    file: src/content/testimonials.json
+    fields:
+    - label: Reviews
+      name: items
+      widget: list
+      required: false
+      label_singular: Review
+      collapsed: true
+      fields:
+      - label: Client name
+        name: name
+        widget: string
+        required: true
+      - label: Role / title
+        name: role
+        widget: string
+        required: false
+      - label: Client photo
+        name: photo
+        widget: image
+        required: false
+        hint: Only use real photos that the client gave permission for. Leave empty to show initials.
+      - label: Review text
+        name: text
+        widget: text
+        required: true
+      summary: '{{fields.name}}'
+- name: faq
+  label: 9. FAQ
+  files:
+  - name: faqs
+    label: Questions & answers
+    file: src/content/faqs.json
+    fields:
+    - label: Questions
+      name: items
+      widget: list
+      required: false
+      label_singular: Question
+      collapsed: true
+      fields:
+      - label: Question
+        name: q
+        widget: string
+        required: true
+      - label: Answer
+        name: a
+        widget: text
+        required: true
+      summary: '{{fields.q}}'
+      hint: The FAQ structured data for Google updates automatically.
+- name: blog
+  label: 0. Blog Posts
+  label_singular: Blog post
+  folder: src/content/blog
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{slug}}'
+  media_folder: /public/blog
+  public_folder: /blog
+  summary: '{{title}} · {{category}} · {{date}}'
+  sortable_fields:
+  - date
+  - title
+  fields:
+  - label: Title
+    name: title
+    widget: string
+    hint: Article ka main heading (H1).
+  - label: Short description
+    name: description
+    widget: text
+    hint: Blog list ke card par dikhta hai (1-2 lines).
+  - label: SEO title
+    name: seoTitle
+    widget: string
+    required: false
+    hint: Google me dikhne wala title (60 characters ke andar). Khali ho to title use hoga.
+  - label: Meta description
+    name: metaDescription
+    widget: text
+    required: false
+    hint: Google snippet (150-160 characters). Khali ho to short description use hogi.
+  - label: Category
+    name: category
+    widget: select
+    options:
+    - Technical SEO
+    - Keyword Research & On-Page SEO
+    - Local SEO
+    - WordPress SEO
+    - SEO Tools & Link Building
+    - Content SEO
+  - label: Publish date
+    name: date
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - label: Last updated
+    name: updated
+    widget: datetime
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+    required: false
+  - label: Featured image
+    name: image
+    widget: image
+    required: false
+    hint: Best size 1200x630.
+  - label: Image alt text
+    name: imageAlt
+    widget: string
+    required: false
+  - label: Author
+    name: author
+    widget: string
+    required: false
+  - label: Draft (publish mat karo)
+    name: draft
+    widget: boolean
+    default: false
+    required: false
+  - label: Article
+    name: body
+    widget: markdown
