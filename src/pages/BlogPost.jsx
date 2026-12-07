@@ -5,7 +5,7 @@ import Markdown from '../components/Markdown'
 import BlogCard from '../components/BlogCard'
 import NotFound from './NotFound'
 import { getPost, posts, formatDate } from '../lib/blog'
-import { SITE_URL } from '../lib/blogConfig'
+import { SITE_URL, parseJson, resolveCanonical } from '../lib/blogConfig'
 import { waLink } from '../lib/whatsapp'
 import { site } from '../data'
 import '../blog.css'
@@ -102,29 +102,47 @@ export default function BlogPost() {
 
   if (!post) return <NotFound />
 
-  const url = `${SITE_URL}/blog/${post.slug}`
+  const path = `/blog/${post.slug}`
+  const url = resolveCanonical(post.canonical, path)
   const title = post.seoTitle || `${post.title} | Kashif`
   const description = post.metaDescription || post.description
   const author = post.author || site.name
+  const shareImage = post.ogImage || post.image || '/profile.jpg'
   const related = [
     ...posts.filter((p) => p.slug !== post.slug && p.categorySlug === post.categorySlug),
     ...posts.filter((p) => p.slug !== post.slug && p.categorySlug !== post.categorySlug),
   ].slice(0, 3)
 
+  const mainSchema = {
+    '@context': 'https://schema.org',
+    '@type': post.schemaType,
+    headline: post.title,
+    description,
+    image: [shareImage.startsWith('http') ? shareImage : SITE_URL + shareImage],
+    datePublished: post.date,
+    dateModified: post.updated || post.date,
+    articleSection: post.category,
+    keywords: post.focusKeyword || undefined,
+    inLanguage: 'en',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    author: { '@type': 'Person', name: author, url: SITE_URL + '/' },
+    publisher: { '@type': 'Person', name: site.name, url: SITE_URL + '/' },
+  }
+
+  // Admin ke "Custom schema" box ka JSON: usi type ka ho to main schema me merge, warna alag schema (jaise FAQPage) ke taur par
+  const custom = parseJson(post.schemaCustom)
+  const customList = Array.isArray(custom) ? custom : custom ? [custom] : []
+  const extraSchemas = []
+  for (const c of customList) {
+    if (!c || typeof c !== 'object') continue
+    const t = c['@type']
+    if (!t || t === post.schemaType || t === 'BlogPosting' || t === 'Article') Object.assign(mainSchema, c, { '@type': t || post.schemaType })
+    else extraSchemas.push({ '@context': 'https://schema.org', ...c })
+  }
+
   const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: post.title,
-      description,
-      image: post.image ? [SITE_URL + post.image] : undefined,
-      datePublished: post.date,
-      dateModified: post.updated || post.date,
-      articleSection: post.category,
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      author: { '@type': 'Person', name: author, url: SITE_URL + '/' },
-      publisher: { '@type': 'Person', name: site.name, url: SITE_URL + '/' },
-    },
+    mainSchema,
+    ...extraSchemas,
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
@@ -142,11 +160,17 @@ export default function BlogPost() {
       <Seo
         title={title}
         description={description}
-        path={`/blog/${post.slug}`}
-        image={post.image || '/profile.jpg'}
+        path={path}
+        canonical={post.canonical}
+        image={shareImage}
         imageAlt={post.imageAlt}
+        ogTitle={post.ogTitle}
+        ogDescription={post.ogDescription}
+        noindex={post.noindex}
+        nofollow={post.nofollow}
         type="article"
         published={post.date}
+        modified={post.updated || post.date}
         section={post.category}
         jsonLd={jsonLd}
       />
@@ -202,7 +226,7 @@ export default function BlogPost() {
 
             <div className="mt-12 border-t border-[color:var(--card-border)] pt-6">
               <p className="mb-3 text-sm font-semibold text-[color:var(--text)]">Share this article</p>
-              <ShareRow url={url} title={post.title} />
+              <ShareRow url={SITE_URL + path} title={post.title} />
             </div>
 
             {/* Author + CTA */}

@@ -15,6 +15,7 @@ import workJson from './content/work.json'
 import experienceJson from './content/experience.json'
 import testimonialsJson from './content/testimonials.json'
 import faqsJson from './content/faqs.json'
+import seoJson from './content/seo.json'
 
 // Admin panel kabhi koi khali field chhor de to site na toote, is liye defaults
 const list = (v) => (Array.isArray(v) ? v : [])
@@ -134,3 +135,20 @@ export const testimonials = list(testimonialsJson.items).map((t) => ({
 }))
 
 export const faqs = list(faqsJson.items).map((f) => ({ q: '', a: '', ...f }))
+
+// Har page ki SEO settings (admin: "SEO Settings (Pages)"). Khali field ho to code ke default use hote hain.
+const seoDefaults = {
+  focusKeyword: '',
+  seoTitle: '',
+  metaDescription: '',
+  canonical: '',
+  ogTitle: '',
+  ogDescription: '',
+  ogImage: '',
+  noindex: false,
+  nofollow: false,
+}
+export const seoPages = {
+  home: { ...seoDefaults, ...(seoJson.home || {}) },
+  blog: { ...seoDefaults, ...(seoJson.blog || {}) },
+}

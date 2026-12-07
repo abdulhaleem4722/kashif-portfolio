@@ -24,6 +24,285 @@ media_libraries:
         svg:
           optimize: true
 collections:
+- name: blog
+  label: Blog Posts
+  label_singular: Blog post
+  folder: src/content/blog
+  extension: md
+  format: frontmatter
+  create: true
+  delete: true
+  slug: '{{slug}}'
+  media_folder: /public/blog
+  public_folder: /blog
+  summary: '{{title}} · {{category}} · {{date}}'
+  sortable_fields:
+  - date
+  - title
+  view_filters:
+  - label: Drafts
+    field: draft
+    pattern: true
+  - label: Published
+    field: draft
+    pattern: false
+  view_groups:
+  - label: Category
+    field: category
+  fields:
+  - label: Title
+    name: title
+    widget: string
+    required: true
+    hint: Article ka main heading (H1).
+  - label: URL slug
+    name: slug
+    widget: string
+    required: false
+    hint: 'Post ka link: kashifseoexpert.com/blog/(slug). Khali ho to file ka naam use hota hai. Publish hone ke baad badalne se purana link toot jata hai.'
+    pattern:
+    - ^[a-z0-9]+(-[a-z0-9]+)*$
+    - Sirf chhote english lafz, numbers aur hyphen (-), jaise my-seo-guide
+  - label: Short description
+    name: description
+    widget: text
+    required: true
+    hint: Blog list ke card par dikhti hai (1 se 2 lines).
+  - label: Category
+    name: category
+    widget: select
+    required: true
+    options:
+    - Technical SEO
+    - Keyword Research & On-Page SEO
+    - Local SEO
+    - WordPress SEO
+    - SEO Tools & Link Building
+    - Content SEO
+  - label: Publish date
+    name: date
+    widget: datetime
+    required: true
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - label: Last updated
+    name: updated
+    widget: datetime
+    required: false
+    hint: Article update karo to yahan date daalo.
+    date_format: YYYY-MM-DD
+    time_format: false
+    format: YYYY-MM-DD
+  - label: Author
+    name: author
+    widget: string
+    required: false
+  - label: Featured image
+    name: image
+    widget: image
+    required: false
+    hint: Best size 1200x630.
+  - label: Image alt text
+    name: imageAlt
+    widget: string
+    required: false
+    hint: Image ka chhota description (SEO aur accessibility ke liye).
+  - label: Draft (publish mat karo)
+    name: draft
+    widget: boolean
+    required: false
+    default: false
+  - label: Article
+    name: body
+    widget: markdown
+    required: true
+  - label: Focus keyword
+    name: focusKeyword
+    widget: string
+    required: false
+    hint: Is page/article ka main keyword (jis par rank karna hai), jaise "local seo guide". Preview mein check hota hai ke title, description aur URL mein hai ya nahi.
+  - label: SEO title
+    name: seoTitle
+    widget: string
+    required: false
+    hint: Google mein dikhne wala title. 50 se 60 harf behtar. Khali ho to article ka title use hoga.
+  - label: Meta description
+    name: metaDescription
+    widget: text
+    required: false
+    hint: Google snippet. 120 se 160 harf, focus keyword shamil karo. Khali ho to short description use hogi.
+  - label: Canonical URL
+    name: canonical
+    widget: string
+    required: false
+    hint: Sirf tab bharo jab ye content kisi aur link ka copy ho. Poora link (https://...) ya /path. Khali = is page ka apna link (aksar yahi sahi hai).
+    pattern:
+    - ^(https?://|/).*
+    - Link https:// ya / se shuru hona chahiye
+  - label: Noindex (Google se chhupao)
+    name: noindex
+    widget: boolean
+    required: false
+    hint: Tick karo to Google is page ko search results mein nahi dikhayega aur sitemap se bhi hat jayega.
+    default: false
+  - label: Nofollow
+    name: nofollow
+    widget: boolean
+    required: false
+    hint: Tick karo to Google is page ke links ko follow nahi karega.
+    default: false
+  - label: Social title (Open Graph)
+    name: ogTitle
+    widget: string
+    required: false
+    hint: WhatsApp/Facebook/LinkedIn par share hone par title. Khali ho to SEO title.
+  - label: Social description (Open Graph)
+    name: ogDescription
+    widget: text
+    required: false
+    hint: Share card ki description. Khali ho to meta description.
+  - label: Social sharing image
+    name: ogImage
+    widget: image
+    required: false
+    hint: Share card ki image (1200x630 best). Khali ho to featured image.
+  - label: Schema type
+    name: schemaType
+    widget: select
+    required: false
+    hint: Google ko batata hai ke ye kis qisam ka article hai. BlogPosting sahi hai.
+    default: BlogPosting
+    options:
+    - BlogPosting
+    - Article
+    - NewsArticle
+  - label: Custom schema (advanced, optional)
+    name: schemaCustom
+    widget: text
+    required: false
+    hint: Khali chhor do. Agar extra schema chahiye (jaise FAQPage) to JSON-LD yahan paste karo. Ghalat JSON ho to ignore ho jata hai.
+- name: seopages
+  label: SEO Settings (Pages)
+  files:
+  - name: seo
+    label: Page SEO settings
+    file: src/content/seo.json
+    fields:
+    - label: Home page
+      name: home
+      widget: object
+      collapsed: false
+      hint: Website ke main page ki SEO settings.
+      fields:
+      - label: Focus keyword
+        name: focusKeyword
+        widget: string
+        required: false
+        hint: Is page ka main keyword (jis par rank karna hai). Preview mein check hota hai ke title aur description mein hai ya nahi.
+      - label: SEO title
+        name: seoTitle
+        widget: string
+        required: false
+        hint: Google mein dikhne wala title. 50 se 60 harf behtar. Khali ho to website ka default title use hoga.
+      - label: Meta description
+        name: metaDescription
+        widget: text
+        required: false
+        hint: Google snippet. 120 se 160 harf, focus keyword shamil karo. Khali ho to website ka default use hoga.
+      - label: Canonical URL
+        name: canonical
+        widget: string
+        required: false
+        hint: Sirf tab bharo jab ye content kisi aur link ka copy ho. Poora link (https://...) ya /path. Khali = is page ka apna link (aksar yahi sahi hai).
+        pattern:
+        - ^(https?://|/).*
+        - Link https:// ya / se shuru hona chahiye
+      - label: Noindex (Google se chhupao)
+        name: noindex
+        widget: boolean
+        required: false
+        hint: Tick karo to Google is page ko search results mein nahi dikhayega aur sitemap se bhi hat jayega.
+        default: false
+      - label: Nofollow
+        name: nofollow
+        widget: boolean
+        required: false
+        hint: Tick karo to Google is page ke links ko follow nahi karega.
+        default: false
+      - label: Social title (Open Graph)
+        name: ogTitle
+        widget: string
+        required: false
+        hint: WhatsApp/Facebook/LinkedIn par share hone par title. Khali ho to SEO title.
+      - label: Social description (Open Graph)
+        name: ogDescription
+        widget: text
+        required: false
+        hint: Share card ki description. Khali ho to meta description.
+      - label: Social sharing image
+        name: ogImage
+        widget: image
+        required: false
+        hint: Share card ki image (1200x630 best). Khali ho to profile photo.
+      required: false
+    - label: Blog page (/blog)
+      name: blog
+      widget: object
+      collapsed: false
+      hint: Blog ke main page ki SEO settings. Har article ki SEO settings us article ke form mein hain.
+      fields:
+      - label: Focus keyword
+        name: focusKeyword
+        widget: string
+        required: false
+        hint: Is page ka main keyword (jis par rank karna hai). Preview mein check hota hai ke title aur description mein hai ya nahi.
+      - label: SEO title
+        name: seoTitle
+        widget: string
+        required: false
+        hint: Google mein dikhne wala title. 50 se 60 harf behtar. Khali ho to website ka default title use hoga.
+      - label: Meta description
+        name: metaDescription
+        widget: text
+        required: false
+        hint: Google snippet. 120 se 160 harf, focus keyword shamil karo. Khali ho to website ka default use hoga.
+      - label: Canonical URL
+        name: canonical
+        widget: string
+        required: false
+        hint: Sirf tab bharo jab ye content kisi aur link ka copy ho. Poora link (https://...) ya /path. Khali = is page ka apna link (aksar yahi sahi hai).
+        pattern:
+        - ^(https?://|/).*
+        - Link https:// ya / se shuru hona chahiye
+      - label: Noindex (Google se chhupao)
+        name: noindex
+        widget: boolean
+        required: false
+        hint: Tick karo to Google is page ko search results mein nahi dikhayega aur sitemap se bhi hat jayega.
+        default: false
+      - label: Nofollow
+        name: nofollow
+        widget: boolean
+        required: false
+        hint: Tick karo to Google is page ke links ko follow nahi karega.
+        default: false
+      - label: Social title (Open Graph)
+        name: ogTitle
+        widget: string
+        required: false
+        hint: WhatsApp/Facebook/LinkedIn par share hone par title. Khali ho to SEO title.
+      - label: Social description (Open Graph)
+        name: ogDescription
+        widget: text
+        required: false
+        hint: Share card ki description. Khali ho to meta description.
+      - label: Social sharing image
+        name: ogImage
+        widget: image
+        required: false
+        hint: Share card ki image (1200x630 best). Khali ho to profile photo.
+      required: false
 - name: site
   label: 1. Site & Contact
   media_folder: /public/uploads
@@ -92,6 +371,7 @@ collections:
       field:
         label: Badge
         widget: string
+        name: item
       hint: e.g. SEO Expert
 - name: how
   label: 3. How I Help (Services)
@@ -157,6 +437,7 @@ collections:
         field:
           label: Point
           widget: string
+          name: item
       - label: Tools I use (side box)
         name: tools
         widget: list
@@ -165,6 +446,7 @@ collections:
         field:
           label: Tool
           widget: string
+          name: item
       summary: '{{fields.title}}'
 - name: skills
   label: 4. Skills & Tools
@@ -198,6 +480,7 @@ collections:
         field:
           label: Point
           widget: string
+          name: item
       summary: '{{fields.title}}'
   - name: tools
     label: Tools strip
@@ -339,6 +622,7 @@ collections:
         field:
           label: Tag
           widget: string
+          name: item
       - label: Short summary
         name: summary
         widget: text
@@ -380,6 +664,7 @@ collections:
         field:
           label: Task
           widget: string
+          name: item
         hint: Leave empty to hide
       - label: Result
         name: result
@@ -431,6 +716,7 @@ collections:
         field:
           label: Task
           widget: string
+          name: item
         hint: Leave empty to hide the "SEO Work" part
       - label: Tags
         name: tags
@@ -440,6 +726,7 @@ collections:
         field:
           label: Tag
           widget: string
+          name: item
       - label: '"View Website" link'
         name: link
         widget: string
@@ -516,6 +803,7 @@ collections:
         field:
           label: Tag
           widget: string
+          name: item
       summary: '{{fields.title}}'
     - label: Certifications & learning
       name: certifications
@@ -525,6 +813,7 @@ collections:
       field:
         label: Certificate
         widget: string
+        name: item
       hint: Only real certificates. Leave empty to hide this part.
 - name: reviews
   label: 8. Testimonials
@@ -584,81 +873,3 @@ collections:
         required: true
       summary: '{{fields.q}}'
       hint: The FAQ structured data for Google updates automatically.
-- name: blog
-  label: 0. Blog Posts
-  label_singular: Blog post
-  folder: src/content/blog
-  extension: md
-  format: frontmatter
-  create: true
-  delete: true
-  slug: '{{slug}}'
-  media_folder: /public/blog
-  public_folder: /blog
-  summary: '{{title}} · {{category}} · {{date}}'
-  sortable_fields:
-  - date
-  - title
-  fields:
-  - label: Title
-    name: title
-    widget: string
-    hint: Article ka main heading (H1).
-  - label: Short description
-    name: description
-    widget: text
-    hint: Blog list ke card par dikhta hai (1-2 lines).
-  - label: SEO title
-    name: seoTitle
-    widget: string
-    required: false
-    hint: Google me dikhne wala title (60 characters ke andar). Khali ho to title use hoga.
-  - label: Meta description
-    name: metaDescription
-    widget: text
-    required: false
-    hint: Google snippet (150-160 characters). Khali ho to short description use hogi.
-  - label: Category
-    name: category
-    widget: select
-    options:
-    - Technical SEO
-    - Keyword Research & On-Page SEO
-    - Local SEO
-    - WordPress SEO
-    - SEO Tools & Link Building
-    - Content SEO
-  - label: Publish date
-    name: date
-    widget: datetime
-    date_format: YYYY-MM-DD
-    time_format: false
-    format: YYYY-MM-DD
-  - label: Last updated
-    name: updated
-    widget: datetime
-    date_format: YYYY-MM-DD
-    time_format: false
-    format: YYYY-MM-DD
-    required: false
-  - label: Featured image
-    name: image
-    widget: image
-    required: false
-    hint: Best size 1200x630.
-  - label: Image alt text
-    name: imageAlt
-    widget: string
-    required: false
-  - label: Author
-    name: author
-    widget: string
-    required: false
-  - label: Draft (publish mat karo)
-    name: draft
-    widget: boolean
-    default: false
-    required: false
-  - label: Article
-    name: body
-    widget: markdown

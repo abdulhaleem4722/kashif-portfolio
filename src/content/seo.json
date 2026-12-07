@@ -1,0 +1,24 @@
+{
+  "home": {
+    "focusKeyword": "freelance SEO specialist",
+    "seoTitle": "Kashif – Freelance SEO Specialist | Improve Your Google Rankings",
+    "metaDescription": "Hire Kashif, a freelance SEO specialist. Keyword research, on-page SEO, technical SEO, local SEO and content optimization to help businesses improve their Google rankings.",
+    "canonical": "",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": "",
+    "noindex": false,
+    "nofollow": false
+  },
+  "blog": {
+    "focusKeyword": "SEO tips",
+    "seoTitle": "SEO Tips, Guides & Digital Marketing Insights | Kashif",
+    "metaDescription": "Practical SEO tips, tutorials and strategies to help businesses improve Google rankings, increase organic traffic and grow their online presence.",
+    "canonical": "",
+    "ogTitle": "",
+    "ogDescription": "",
+    "ogImage": "",
+    "noindex": false,
+    "nofollow": false
+  }
+}

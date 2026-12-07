@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal'
 import BlogCard from '../components/BlogCard'
 import NotFound from './NotFound'
 import { posts, categories } from '../lib/blog'
+import { seoPages } from '../data'
 import { BLOG_TITLE, BLOG_INTRO, BLOG_META_DESCRIPTION, SITE_URL } from '../lib/blogConfig'
 
 const chip =
@@ -27,10 +28,11 @@ export default function BlogIndex() {
     : base
 
   const path = cat ? `/blog/category/${cat.slug}` : '/blog'
-  const title = cat ? `${cat.name} Articles & Guides | Kashif’s SEO Blog` : `${BLOG_TITLE} | Kashif`
+  const seo = seoPages.blog
+  const title = cat ? `${cat.name} Articles & Guides | Kashif’s SEO Blog` : seo.seoTitle || `${BLOG_TITLE} | Kashif`
   const description = cat
     ? `Practical ${cat.name} tips, tutorials and guides by Kashif, a freelance SEO specialist.`
-    : BLOG_META_DESCRIPTION
+    : seo.metaDescription || BLOG_META_DESCRIPTION
 
   const jsonLd = [
     {
@@ -59,7 +61,19 @@ export default function BlogIndex() {
 
   return (
     <>
-      <Seo title={title} description={description} path={path} jsonLd={jsonLd} />
+      <Seo
+        title={title}
+        description={description}
+        path={path}
+        // Blog ki main page ki SEO settings admin se; category pages ke liye automatic
+        canonical={cat ? undefined : seo.canonical}
+        image={(!cat && seo.ogImage) || '/profile.jpg'}
+        ogTitle={cat ? undefined : seo.ogTitle}
+        ogDescription={cat ? undefined : seo.ogDescription}
+        noindex={cat ? false : seo.noindex}
+        nofollow={cat ? false : seo.nofollow}
+        jsonLd={jsonLd}
+      />
 
       <section className="section pb-10">
         <div className="container">

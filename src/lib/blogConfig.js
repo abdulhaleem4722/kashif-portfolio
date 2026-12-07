@@ -25,3 +25,31 @@ export const CATEGORIES = [
   'SEO Tools & Link Building',
   'Content SEO',
 ].map((name) => ({ name, slug: slugify(name) }))
+
+// Post ka URL slug: front matter ka `slug` ho to wo, warna file ka naam
+export const postSlug = (attrs = {}, filename = '') =>
+  attrs.slug ? slugify(attrs.slug) : String(filename).replace(/\.md$/, '')
+
+// Robots meta ka text (noindex / nofollow ki tick boxes se)
+export const robotsContent = ({ noindex = false, nofollow = false } = {}) =>
+  `${noindex ? 'noindex' : 'index'}, ${nofollow ? 'nofollow' : 'follow'}` +
+  (noindex ? '' : ', max-snippet:-1, max-image-preview:large, max-video-preview:-1')
+
+// Canonical: poora link (https://...) ya sirf path (/blog/xyz) dono chalte hain; ghalat likha ho to nazarandaz
+export const resolveCanonical = (value, fallbackPath) => {
+  const v = String(value || '').trim()
+  if (/^https?:\/\//i.test(v)) return v
+  if (v.startsWith('/')) return SITE_URL + v
+  return SITE_URL + fallbackPath
+}
+
+// Admin ke "Custom schema" box ka JSON; ghalat JSON ho to null (site na toote)
+export const parseJson = (text) => {
+  if (!text || typeof text !== 'string') return null
+  try {
+    const v = JSON.parse(text)
+    return v && typeof v === 'object' ? v : null
+  } catch {
+    return null
+  }
+}

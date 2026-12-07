@@ -1,5 +1,5 @@
 import fm from 'front-matter'
-import { CATEGORIES, slugify } from './blogConfig'
+import { CATEGORIES, slugify, postSlug } from './blogConfig'
 
 // src/content/blog/*.md ki har file ek post hai
 const files = import.meta.glob('../content/blog/*.md', { query: '?raw', import: 'default', eager: true })
@@ -33,7 +33,7 @@ export function headingsOf(body = '') {
 export const posts = Object.entries(files)
   .map(([path, text]) => {
     const { attributes: a, body } = fm(text)
-    const slug = a.slug ? slugify(a.slug) : path.split('/').pop().replace(/\.md$/, '')
+    const slug = postSlug(a, path.split('/').pop())
     const firstPara = plain((body.split(/\n\s*\n/).find((p) => p.trim() && !p.trim().startsWith('#')) || '').slice(0, 400))
     const words = body.split(/\s+/).filter(Boolean).length
     const category = a.category || 'Uncategorized'
@@ -43,6 +43,15 @@ export const posts = Object.entries(files)
       description: a.description || (firstPara.length > 160 ? firstPara.slice(0, 157) + '…' : firstPara),
       seoTitle: a.seoTitle || '',
       metaDescription: a.metaDescription || '',
+      focusKeyword: a.focusKeyword || '',
+      canonical: a.canonical || '',
+      ogTitle: a.ogTitle || '',
+      ogDescription: a.ogDescription || '',
+      ogImage: a.ogImage || '',
+      noindex: a.noindex === true,
+      nofollow: a.nofollow === true,
+      schemaType: ['Article', 'NewsArticle', 'BlogPosting'].includes(a.schemaType) ? a.schemaType : 'BlogPosting',
+      schemaCustom: typeof a.schemaCustom === 'string' ? a.schemaCustom : '',
       category,
       categorySlug: slugify(category),
       date: dateStr(a.date),
@@ -57,6 +66,12 @@ export const posts = Object.entries(files)
     }
   })
   .filter((p) => !p.draft)
+  // Do posts ka slug ek jaisa ho to pehli rakhte hain (warna ek page doosre ko dhak leta)
+  .filter((p, i, all) => {
+    const dup = all.findIndex((x) => x.slug === p.slug) !== i
+    if (dup) console.warn(`[blog] Duplicate slug "${p.slug}" – "${p.title}" skipped. Change its URL slug.`)
+    return !dup
+  })
   .sort((x, y) => y.date.localeCompare(x.date))
 
 // Fixed categories + (agar kisi post me nayi category likhi ho to wo bhi)
